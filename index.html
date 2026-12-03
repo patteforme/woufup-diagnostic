@@ -4,114 +4,168 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WoufUp – Diagnostic comportemental gratuit pour votre chien</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#00284F;--sky:#7FC4F7;--gold:#F4BD45;--orange:#FF6C22;--cream:#F4F2ED;--white:#FFFFFF;--navy-light:#1a3a63;--text-soft:rgba(0,40,79,.62);--border:rgba(0,40,79,.12)}
+:root{
+  --navy:#00284F;--sky:#7FC4F7;--gold:#F4BD45;--orange:#FF6C22;--cream:#F4F2ED;--white:#FFFFFF;
+  --navy-light:#1a3a63;--text-soft:rgba(0,40,79,.55);--border:rgba(0,40,79,.1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;-webkit-font-smoothing:antialiased}
-nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;height:64px;display:flex;align-items:center}
+
+/* NAV */
+nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;height:60px;display:flex;align-items:center}
 .nav-inner{max-width:720px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
-.nav-tagline{font-size:.7rem;font-weight:700;color:var(--text-soft);letter-spacing:.08em;text-transform:uppercase}
-.btn-cta{display:inline-block;background:var(--orange);color:var(--white);border:none;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s;box-shadow:0 4px 20px rgba(255,108,34,.3);text-align:center}
-.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,108,34,.45)}
-.btn-navy{background:var(--navy);box-shadow:0 4px 20px rgba(0,40,79,.2)}
-.btn-navy:hover{box-shadow:0 8px 28px rgba(0,40,79,.35)}
-.author-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:8px 16px;font-size:.78rem;font-weight:700;color:rgba(255,255,255,.8)}
-.author-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;color:var(--navy);flex-shrink:0}
-.author-avatar-icon{width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy);flex-shrink:0}
-</style>
-<style>
-.hero{background:var(--navy);padding:64px 24px 52px;text-align:center}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(244,189,69,.15);border:1px solid rgba(244,189,69,.3);border-radius:50px;padding:6px 16px;font-size:.72rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:24px}
-.hero h1{font-size:clamp(1.75rem,5.5vw,2.6rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:16px;letter-spacing:-.02em}
-.hero h1 em{color:var(--gold);font-style:normal}
-.hero-sub{font-size:.97rem;color:rgba(255,255,255,.65);max-width:500px;margin:0 auto 32px;line-height:1.65}
-.trust-row{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:24px}
-.trust-item{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:800;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em}
-.trust-dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
-.quiz-wrap{max-width:600px;margin:0 auto;padding:40px 20px 80px}
-.step-indicator{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:36px}
-.step-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;color:var(--text-soft);transition:all .3s;position:relative;z-index:1}
-.step-dot.active{border-color:var(--orange);background:var(--orange);color:var(--white)}
-.step-dot.done{border-color:var(--gold);background:var(--gold);color:var(--navy)}
-.step-line{flex:1;height:2px;background:var(--border);max-width:40px;transition:background .3s}
-.step-line.done{background:var(--gold)}
-.q-card{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:28px 24px;box-shadow:0 2px 16px rgba(0,40,79,.06);margin-bottom:16px}
-.q-num{font-size:.68rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
-.q-text{font-size:1.05rem;font-weight:800;color:var(--navy);line-height:1.4;margin-bottom:20px}
+.nav-tagline{font-size:.68rem;font-weight:800;color:var(--text-soft);letter-spacing:.07em;text-transform:uppercase}
+
+/* HERO */
+.hero{background:var(--navy);padding:52px 24px 44px;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(244,189,69,.12);border:1px solid rgba(244,189,69,.25);border-radius:50px;padding:5px 16px;font-size:.7rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.65rem,5vw,2.5rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:14px;letter-spacing:-.01em}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:.93rem;color:rgba(255,255,255,.6);max-width:480px;margin:0 auto 28px;line-height:1.65}
+.author-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:8px 18px;font-size:.75rem;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:28px}
+.author-avatar{width:30px;height:30px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy);flex-shrink:0}
+.trust-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.05em}
+.trust-dot{width:3px;height:3px;border-radius:50%;background:var(--gold)}
+
+/* QUIZ */
+.quiz-wrap{max-width:580px;margin:0 auto;padding:36px 20px 80px}
+
+/* PROGRESS BAR */
+.progress-wrap{margin-bottom:28px}
+.progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-label span{font-size:.72rem;font-weight:900;color:var(--text-soft);text-transform:uppercase;letter-spacing:.07em}
+.progress-label strong{font-size:.72rem;font-weight:900;color:var(--orange)}
+.progress-bar{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--orange));border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+
+/* ENCOURAGEMENT */
+.encourage{text-align:center;font-size:.8rem;font-weight:800;color:var(--orange);letter-spacing:.04em;padding:4px 0 16px;min-height:28px;transition:opacity .3s}
+.encourage.hidden{opacity:0}
+
+/* QUESTION CARD */
+.q-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px 24px;box-shadow:0 2px 20px rgba(0,40,79,.06);margin-bottom:16px}
+.q-num{font-size:.65rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.q-text{font-family:'Playfair Display',Georgia,serif;font-size:1rem;font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:20px}
 .opts{display:flex;flex-direction:column;gap:9px}
-.opt{background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:14px 18px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:var(--navy);cursor:pointer;text-align:left;transition:all .15s;line-height:1.35}
-.opt:hover{border-color:var(--gold);background:#fdf9ec}
+.opt{background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:14px 18px;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;color:var(--navy);cursor:pointer;text-align:left;transition:all .15s;line-height:1.35}
+.opt:hover{border-color:var(--gold);background:#fdf9ec;transform:translateX(3px)}
 .opt.selected{background:#fdf9ec;border-color:var(--gold);box-shadow:0 0 0 2.5px rgba(244,189,69,.2)}
-.btn-next{background:var(--navy);color:var(--white);border:none;border-radius:50px;padding:14px 40px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:900;cursor:pointer;display:none;transition:all .2s;box-shadow:0 4px 20px rgba(0,40,79,.2);margin-top:12px}
+.opt.selected::after{content:"✓";float:right;color:var(--gold);font-weight:900}
+.btn-next{background:var(--navy);color:var(--white);border:none;border-radius:50px;padding:14px 40px;font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:900;cursor:pointer;display:none;transition:all .2s;box-shadow:0 4px 20px rgba(0,40,79,.2);margin-top:12px}
 .btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,40,79,.35)}
 .btn-next.show{display:inline-block;animation:popIn .22s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
 .screen{display:none;animation:fadeUp .3s ease both}
 .screen.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.email-card{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:36px 28px;text-align:center;box-shadow:0 2px 16px rgba(0,40,79,.06)}
-.email-ready{display:inline-flex;align-items:center;gap:8px;background:rgba(255,108,34,.1);border:1px solid rgba(255,108,34,.2);border-radius:50px;color:var(--orange);font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;padding:5px 14px;margin-bottom:20px}
-.email-card h2{font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:10px;line-height:1.3}
-.email-card p{font-size:.88rem;color:var(--text-soft);margin-bottom:24px;line-height:1.6}
-.inp{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--navy);outline:none;transition:border-color .2s;margin-bottom:10px}
+
+/* INTRO — prénom du chien */
+.intro-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:36px 28px;box-shadow:0 2px 20px rgba(0,40,79,.06)}
+.intro-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,108,34,.08);border:1px solid rgba(255,108,34,.18);border-radius:50px;padding:5px 14px;font-size:.68rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px}
+.intro-card h2{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:10px;line-height:1.3}
+.intro-card p{font-size:.86rem;color:var(--text-soft);margin-bottom:20px;line-height:1.6}
+.inp{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--navy);outline:none;transition:border-color .2s;margin-bottom:12px}
 .inp:focus{border-color:var(--gold);background:#fffdf5}
 .inp::placeholder{color:var(--text-soft);font-weight:600}
-.btn-result{background:var(--orange);color:var(--white);border:none;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 4px 20px rgba(255,108,34,.3)}
-.btn-result:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,108,34,.45)}
-.privacy{font-size:.7rem;color:var(--text-soft);margin-top:12px;font-weight:700}
-.what-you-get{background:rgba(0,40,79,.04);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-top:16px;text-align:left}
+.btn-start{background:var(--orange);color:var(--white);border:none;border-radius:50px;padding:16px;font-family:'Nunito',sans-serif;font-size:.97rem;font-weight:900;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 4px 20px rgba(255,108,34,.3)}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,108,34,.45)}
+.hint-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 16px;background:rgba(0,40,79,.03);border-radius:10px}
+.hint-row svg{flex-shrink:0;color:var(--gold)}
+.hint-row span{font-size:.75rem;font-weight:700;color:var(--text-soft);line-height:1.4}
+
+/* EMAIL CAPTURE mid-quiz */
+.email-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 2px 20px rgba(0,40,79,.06)}
+.email-ready{display:inline-flex;align-items:center;gap:8px;background:rgba(255,108,34,.08);border:1px solid rgba(255,108,34,.18);border-radius:50px;color:var(--orange);font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;padding:5px 14px;margin-bottom:18px}
+.email-card h2{font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;font-weight:900;color:var(--navy);margin-bottom:10px;line-height:1.3}
+.email-card p{font-size:.85rem;color:var(--text-soft);margin-bottom:22px;line-height:1.6}
+.what-you-get{background:rgba(0,40,79,.03);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-top:14px;text-align:left}
 .what-you-get ul{list-style:none;display:flex;flex-direction:column;gap:7px}
-.what-you-get li{font-size:.82rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
-.check{width:18px;height:18px;border-radius:50%;background:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--navy);font-weight:900;flex-shrink:0}
+.what-you-get li{font-size:.8rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.check{width:18px;height:18px;border-radius:50%;background:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--navy);font-weight:900;flex-shrink:0}
+.btn-result{background:var(--orange);color:var(--white);border:none;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:.97rem;font-weight:900;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 4px 20px rgba(255,108,34,.3)}
+.btn-result:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,108,34,.45)}
+.privacy{font-size:.68rem;color:var(--text-soft);margin-top:10px;font-weight:700}
+
+/* LOADING SCREEN */
+.loading-screen{text-align:center;padding:60px 20px}
+.loading-title{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:12px}
+.loading-sub{font-size:.85rem;color:var(--text-soft);margin-bottom:36px;line-height:1.5}
+.loading-steps{display:flex;flex-direction:column;gap:14px;text-align:left;max-width:360px;margin:0 auto}
+.load-step{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--white);border:1px solid var(--border);border-radius:12px;font-size:.82rem;font-weight:700;color:var(--text-soft);transition:all .4s}
+.load-step.done{color:var(--navy);border-color:var(--gold);background:#fdf9ec}
+.load-step-icon{width:28px;height:28px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--navy);flex-shrink:0;transition:all .4s}
+.load-step.done .load-step-icon{background:var(--gold);color:var(--navy)}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .quiz-wrap{padding:28px 16px 60px}
+  .q-card,.email-card,.intro-card{padding:22px 18px}
+  .hero h1{font-size:1.55rem}
+}
 </style>
 </head>
 <body>
+
 <nav class="main-nav">
   <div class="nav-inner">
-    <a href="/" style="text-decoration:none"><img src="/logo.png" alt="WoufUp" style="height:40px;width:auto"></a>
-    <span class="nav-tagline">Par Morgane · Éducatrice comportementaliste</span>
+    <a href="/" style="text-decoration:none"><img src="/logo.png" alt="WoufUp" style="height:38px;width:auto"></a>
+    <span class="nav-tagline">Par Morgane B. · Éducatrice comportementaliste</span>
   </div>
 </nav>
+
 <div class="hero">
-  <div class="hero-eyebrow">Diagnostic comportemental gratuit</div>
-  <h1>Comprendre le comportement<br>de <em>votre chien</em> en 2 minutes</h1>
-  <p class="hero-sub">7 questions. Un profil comportemental précis.<br>Créé par une éducatrice avec 5 ans d'expérience et 400+ chiens accompagnés.</p>
-  <div style="text-align:center;margin-bottom:28px">
-    <div class="author-badge">
-      <div class="author-avatar-icon">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1.5C6.07 1.5 4.5 3.07 4.5 5s1.57 3.5 3.5 3.5S11.5 6.93 11.5 5 9.93 1.5 8 1.5zm0 8.5C5.33 10 2 11.34 2 13v1h12v-1c0-1.66-3.33-3-6-3z" fill="currentColor"/></svg>
-      </div>
-      <span>Morgane · Éducatrice comportementaliste canine · 5 ans · 400+ chiens</span>
+  <div class="hero-eyebrow">Diagnostic comportemental · 100% gratuit</div>
+  <h1>Votre chien vous parle.<br><em>Apprenez à le comprendre.</em></h1>
+  <p class="hero-sub">7 questions. Un profil comportemental précis.<br>Conçu par une éducatrice avec 5 ans de terrain et 400+ chiens accompagnés.</p>
+  <div class="author-badge">
+    <div class="author-avatar">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C6.07 1.5 4.5 3.07 4.5 5s1.57 3.5 3.5 3.5S11.5 6.93 11.5 5 9.93 1.5 8 1.5zm0 8.5C5.33 10 2 11.34 2 13v1h12v-1c0-1.66-3.33-3-6-3z" fill="currentColor"/></svg>
     </div>
+    <span>Morgane B. · Éducatrice comportementaliste canine · Marseille</span>
   </div>
   <div class="trust-row">
-    <span class="trust-item"><span class="trust-dot"></span>100% gratuit</span>
     <span class="trust-item"><span class="trust-dot"></span>Résultat immédiat</span>
-    <span class="trust-item"><span class="trust-dot"></span>Plan personnalisé</span>
+    <span class="trust-item"><span class="trust-dot"></span>Plan d'action personnalisé</span>
+    <span class="trust-item"><span class="trust-dot"></span>Approche bienveillante</span>
   </div>
 </div>
+
 <div class="quiz-wrap">
-  <div class="step-indicator" id="steps">
-    <div class="step-dot active" id="s0">1</div>
-    <div class="step-line" id="l01"></div>
-    <div class="step-dot" id="s1">2</div>
-    <div class="step-line" id="l12"></div>
-    <div class="step-dot" id="s2">3</div>
-    <div class="step-line" id="l23"></div>
-    <div class="step-dot" id="s3">4</div>
-    <div class="step-line" id="l34"></div>
-    <div class="step-dot" id="s4">5</div>
-    <div class="step-line" id="l45"></div>
-    <div class="step-dot" id="s5">6</div>
-    <div class="step-line" id="l56"></div>
-    <div class="step-dot" id="s6">7</div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-wrap" id="progressWrap" style="display:none">
+    <div class="progress-label">
+      <span>Diagnostic en cours</span>
+      <strong id="progressPct">0%</strong>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+  <div class="encourage hidden" id="encourageMsg"></div>
+
+  <!-- ECRAN 0 : intro + prénom du chien -->
+  <div id="q-intro" class="screen active">
+    <div class="intro-card">
+      <div class="intro-pill">Commencer le diagnostic</div>
+      <h2>Quel est le prénom de votre chien ?</h2>
+      <p>Pour que votre diagnostic soit vraiment personnalisé, dites-nous d'abord qui est notre patient du jour.</p>
+      <input class="inp" type="text" id="inp-dogname" placeholder="Ex : Luna, Max, Rocky…" autocomplete="off" maxlength="40">
+      <button class="btn-start" onclick="startQuiz()">Démarrer le diagnostic →</button>
+      <div class="hint-row">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#F4BD45" stroke-width="1.5"/><path d="M8 7v4M8 5h.01" stroke="#F4BD45" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>7 questions · 2 minutes · Profil comportemental gratuit avec plan d'action</span>
+      </div>
+    </div>
   </div>
 
-  <div id="q0" class="screen active">
+  <!-- QUESTION 1 -->
+  <div id="q0" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 1 / 7</div>
-      <div class="q-text">Comment réagit votre chien quand il croise un autre chien en promenade ?</div>
+      <div class="q-num">Question 1 · 7</div>
+      <div class="q-text">En promenade, comment <span class="dog-name-q">votre chien</span> réagit-il quand il croise un autre chien ?</div>
       <div class="opts">
         <button class="opt" data-q="0" data-v="r">Il aboie, tire en laisse et perd le contrôle</button>
         <button class="opt" data-q="0" data-v="a">Il se fige, se colle à moi ou cherche à fuir</button>
@@ -119,13 +173,14 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         <button class="opt" data-q="0" data-v="n">Il regarde puis continue sa promenade calmement</button>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next0" onclick="goNext(0)">Question suivante →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next0" onclick="goNext(0)">Suivant →</button></div>
   </div>
 
+  <!-- QUESTION 2 -->
   <div id="q1" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 2 / 7</div>
-      <div class="q-text">Quand vous rentrez à la maison après une absence, votre chien…</div>
+      <div class="q-num">Question 2 · 7</div>
+      <div class="q-text">Quand vous rentrez à la maison après une absence, <span class="dog-name-q">votre chien</span>…</div>
       <div class="opts">
         <button class="opt" data-q="1" data-v="r">Aboie ou grogne dès que j'arrive à la porte</button>
         <button class="opt" data-q="1" data-v="a">A fait des dégâts ou reste anxieux, collé à moi</button>
@@ -133,13 +188,14 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         <button class="opt" data-q="1" data-v="n">Vient me saluer calmement puis reprend son activité</button>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next1" onclick="goNext(1)">Question suivante →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next1" onclick="goNext(1)">Suivant →</button></div>
   </div>
 
+  <!-- QUESTION 3 -->
   <div id="q2" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 3 / 7</div>
-      <div class="q-text">En promenade, comment se passe la marche en laisse ?</div>
+      <div class="q-num">Question 3 · 7</div>
+      <div class="q-text">En promenade, comment se passe la marche en laisse avec <span class="dog-name-q">votre chien</span> ?</div>
       <div class="opts">
         <button class="opt" data-q="2" data-v="r">Il réagit à tout ce qui bouge (vélos, enfants, bruits)</button>
         <button class="opt" data-q="2" data-v="a">Il est nerveux, regarde partout, se colle ou refuse d'avancer</button>
@@ -147,13 +203,14 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         <button class="opt" data-q="2" data-v="n">Il marche bien, à mon rythme sans trop tirer</button>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next2" onclick="goNext(2)">Question suivante →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next2" onclick="goNext(2)">Suivant →</button></div>
   </div>
 
+  <!-- QUESTION 4 -->
   <div id="q3" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 4 / 7</div>
-      <div class="q-text">Comment votre chien réagit-il face aux inconnus (visiteurs, passants) ?</div>
+      <div class="q-num">Question 4 · 7</div>
+      <div class="q-text">Comment <span class="dog-name-q">votre chien</span> réagit-il face aux inconnus (visiteurs, passants) ?</div>
       <div class="opts">
         <button class="opt" data-q="3" data-v="r">Il aboie, se positionne entre eux et moi, peut gronder</button>
         <button class="opt" data-q="3" data-v="a">Il se cache, tremble ou refuse de les approcher</button>
@@ -161,13 +218,33 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         <button class="opt" data-q="3" data-v="n">Il accueille les nouveaux venus calmement après un moment</button>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next3" onclick="goNext(3)">Question suivante →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next3" onclick="showEmailCapture()">Suivant →</button></div>
   </div>
 
+  <!-- EMAIL CAPTURE après Q4 -->
+  <div id="q-email" class="screen">
+    <div class="email-card">
+      <div class="email-ready">On garde votre résultat de côté</div>
+      <h2>Vous avez répondu à mi-chemin —<br>à qui envoyer le diagnostic ?</h2>
+      <p>Renseignez votre email maintenant : votre profil personnalisé vous sera envoyé dès la fin du quiz.</p>
+      <input class="inp" type="email" id="inp-email" placeholder="Votre adresse email" autocomplete="email">
+      <button class="btn-result" onclick="continueAfterEmail()">Continuer le diagnostic →</button>
+      <div class="what-you-get">
+        <ul>
+          <li><span class="check">✓</span>Votre profil comportemental complet</li>
+          <li><span class="check">✓</span>Les causes profondes identifiées</li>
+          <li><span class="check">✓</span>Un plan d'action adapté à votre chien</li>
+        </ul>
+      </div>
+      <p class="privacy">Pas de spam. Données confidentielles. Désabonnement en 1 clic.</p>
+    </div>
+  </div>
+
+  <!-- QUESTION 5 -->
   <div id="q4" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 5 / 7</div>
-      <div class="q-text">Comment réagit-il quand vous lui demandez d'attendre ou de rester ?</div>
+      <div class="q-num">Question 5 · 7</div>
+      <div class="q-text">Comment réagit <span class="dog-name-q">votre chien</span> quand vous lui demandez d'attendre ou de rester ?</div>
       <div class="opts">
         <button class="opt" data-q="4" data-v="r">Il obéit mais reste sur le qui-vive, prêt à réagir</button>
         <button class="opt" data-q="4" data-v="a">Il est tellement stressé qu'il ne peut pas rester en place</button>
@@ -175,13 +252,14 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         <button class="opt" data-q="4" data-v="n">Il attend sans trop de difficultés</button>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next4" onclick="goNext(4)">Question suivante →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next4" onclick="goNext(4)">Suivant →</button></div>
   </div>
 
+  <!-- QUESTION 6 -->
   <div id="q5" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 6 / 7</div>
-      <div class="q-text">Quel est le comportement qui vous pose le plus de problème au quotidien ?</div>
+      <div class="q-num">Question 6 · 7</div>
+      <div class="q-text">Le comportement qui vous pose le plus de problème au quotidien, c'est…</div>
       <div class="opts">
         <button class="opt" data-q="5" data-v="r">Les aboiements et les réactions disproportionnées</button>
         <button class="opt" data-q="5" data-v="a">L'anxiété, les destructions ou la dépendance extrême</button>
@@ -189,13 +267,14 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         <button class="opt" data-q="5" data-v="n">Quelques ajustements mineurs seulement</button>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next5" onclick="goNext(5)">Question suivante →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next5" onclick="goNext(5)">Dernière question →</button></div>
   </div>
 
+  <!-- QUESTION 7 -->
   <div id="q6" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 7 / 7</div>
-      <div class="q-text">En une phrase, ce que vous souhaitez vraiment, c'est…</div>
+      <div class="q-num">Question 7 · 7 — La dernière !</div>
+      <div class="q-text">En une phrase, ce que vous souhaitez vraiment pour <span class="dog-name-q">votre chien</span>…</div>
       <div class="opts">
         <button class="opt" data-q="6" data-v="r">Pouvoir se promener sans appréhension et retrouver la sérénité</button>
         <button class="opt" data-q="6" data-v="a">Que mon chien se sente en sécurité et arrête de stresser</button>
@@ -203,86 +282,218 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         <button class="opt" data-q="6" data-v="n">Quelques ajustements pour une relation encore meilleure</button>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next6" onclick="showEmail()">Voir mon diagnostic →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next6" onclick="showLoading()">Voir mon diagnostic →</button></div>
   </div>
 
-  <div id="qemail" class="screen">
-    <div class="email-card">
-      <div class="email-ready">Votre diagnostic est prêt</div>
-      <h2>Recevez le profil comportemental<br>de votre chien</h2>
-      <p>Entrez votre email pour découvrir le profil de votre chien et les premières pistes d'amélioration — gratuitement.</p>
-      <input class="inp" type="text" id="inp-name" placeholder="Le prénom de votre chien" autocomplete="off">
-      <input class="inp" type="email" id="inp-email" placeholder="Votre adresse email" autocomplete="email">
-      <button class="btn-result" onclick="submitEmail()">Découvrir le profil de mon chien</button>
-      <div class="what-you-get">
-        <ul>
-          <li><span class="check">✓</span>Profil comportemental personnalisé</li>
-          <li><span class="check">✓</span>Causes des comportements identifiés</li>
-          <li><span class="check">✓</span>Plan d'action adapté à votre chien</li>
-        </ul>
+  <!-- ECRAN DE CHARGEMENT -->
+  <div id="q-loading" class="screen">
+    <div class="loading-screen">
+      <div class="loading-title">Morgane B. analyse le profil de <span class="dog-name-q">votre chien</span>…</div>
+      <p class="loading-sub">Chaque réponse compte. Votre diagnostic se construit sur mesure.</p>
+      <div class="loading-steps" id="loadingSteps">
+        <div class="load-step" id="ls0">
+          <div class="load-step-icon">1</div>
+          <span>Analyse des déclencheurs comportementaux</span>
+        </div>
+        <div class="load-step" id="ls1">
+          <div class="load-step-icon">2</div>
+          <span>Identification du profil dominant</span>
+        </div>
+        <div class="load-step" id="ls2">
+          <div class="load-step-icon">3</div>
+          <span>Construction du plan d'action personnalisé</span>
+        </div>
       </div>
-      <p class="privacy">Pas de spam. Vos données restent confidentielles.</p>
     </div>
   </div>
-</div>
+
+</div><!-- /quiz-wrap -->
+
 <script>
-var scores={r:0,a:0,f:0};
-var answers={};
+var scores = {r:0, a:0, f:0};
+var answers = {};
+var dogName = '';
+var userEmail = '';
+var emailCaptured = false;
+
+// Messages d'encouragement par question (index = question visible 0-based)
+var encourageMessages = [
+  '',
+  'Très bien ! On y est presque — continuez.',
+  'Vous êtes sur la bonne voie.',
+  'Votre diagnostic se précise…',
+  '',  // Email screen, pas de message
+  'Plus que 2 questions !',
+  'Avant-dernière question.',
+  'Dernière question — votre profil est presque prêt !',
+];
+
+// Met à jour les spans avec le prénom du chien
+function updateDogNames(){
+  var n = dogName || 'votre chien';
+  document.querySelectorAll('.dog-name-q').forEach(function(el){
+    el.textContent = n;
+  });
+}
+
+function startQuiz(){
+  var val = document.getElementById('inp-dogname').value.trim();
+  dogName = val || 'votre chien';
+  updateDogNames();
+  sessionStorage.setItem('woufup_name', dogName);
+  showScreen('q0');
+  document.getElementById('progressWrap').style.display = '';
+  updateProgress(1, 7);
+  showEncourage('');
+}
+
+// Clavier : Enter pour démarrer
+document.getElementById('inp-dogname').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') startQuiz();
+});
+
+// Gestion des boutons de réponse
 document.querySelectorAll('.opt').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var q=this.dataset.q,v=this.dataset.v;
-    answers[q]=v;
-    document.querySelectorAll('[data-q="'+q+'"]').forEach(function(b){b.classList.remove('selected');});
+  btn.addEventListener('click', function(){
+    var q = this.dataset.q, v = this.dataset.v;
+    answers[q] = v;
+    document.querySelectorAll('[data-q="'+q+'"]').forEach(function(b){ b.classList.remove('selected'); });
     this.classList.add('selected');
-    var nb=document.getElementById('next'+q);
-    if(nb){nb.classList.add('show');}
-    var n6=document.getElementById('next6');
-    if(q==='6'&&n6)n6.classList.add('show');
+    var nb = document.getElementById('next'+q);
+    if(nb) nb.classList.add('show');
   });
 });
+
+// Navigation entre questions
+// Structure: intro → q0 → q1 → q2 → q3 → q-email → q4 → q5 → q6 → loading
+// Les indices "i" correspondent aux data-q des boutons (0 à 6)
+// Q3 → email (géré par showEmailCapture via onclick)
+// Email → Q4 (géré par continueAfterEmail)
+// Q4,Q5 → goNext normal
+// Q6 → showLoading
+
 function goNext(i){
-  if(!answers[i])return;
-  var v=answers[i];
-  if(v!=='n')scores[v]=(scores[v]||0)+1;
+  if(!answers[i]) return;
+  var v = answers[i];
+  if(v !== 'n') scores[v] = (scores[v]||0)+1;
   document.getElementById('q'+i).classList.remove('active');
-  var next=document.getElementById('q'+(i+1));
-  if(next)next.classList.add('active');
-  updateSteps(i+1);
+  document.getElementById('q'+(i+1)).classList.add('active');
+  // Progress: q0=step1, q1=step2, ... q4=step5, q5=step6
+  // Après email, q4 est step 5
+  updateProgress(i+2, 7);
+  showEncourage(encourageMessages[i+1] || '');
+  window.scrollTo({top:document.querySelector('.quiz-wrap').offsetTop - 80, behavior:'smooth'});
 }
-function updateSteps(current){
-  for(var i=0;i<7;i++){
-    var dot=document.getElementById('s'+i);
-    if(!dot)continue;
-    if(i<current){dot.className='step-dot done';dot.textContent='✓';}
-    else if(i===current){dot.className='step-dot active';dot.textContent=i+1;}
-    else{dot.className='step-dot';dot.textContent=i+1;}
-    if(i<6){
-      var line=document.getElementById('l'+i+(i+1));
-      if(line)line.className='step-line'+(i<current?' done':'');
-    }
+
+// Après Q4 (index 3) → capture email
+function showEmailCapture(){
+  if(!answers[3]) return;
+  var v = answers[3];
+  if(v !== 'n') scores[v] = (scores[v]||0)+1;
+  showScreen('q-email');
+  document.getElementById('progressWrap').style.display = '';
+  updateProgress(4, 7);
+  showEncourage('À mi-parcours ! Votre diagnostic se précise…');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Validation email et suite vers Q5 (index 4)
+function continueAfterEmail(){
+  var email = document.getElementById('inp-email').value.trim();
+  if(email && email.includes('@')){
+    userEmail = email;
+    emailCaptured = true;
+    try{ sessionStorage.setItem('woufup_email', email); }catch(e){}
+    sendLead(dogName, email);
+  }
+  // Continue même sans email valide
+  showScreen('q4');
+  updateProgress(5, 7);
+  showEncourage('Continuez, vous y êtes presque !');
+  window.scrollTo({top:document.querySelector('.quiz-wrap').offsetTop - 80, behavior:'smooth'});
+}
+
+// Affichage résultat avec animation
+function showLoading(){
+  if(!answers[6]) return;
+  var v = answers[6];
+  if(v !== 'n') scores[v] = (scores[v]||0)+1;
+
+  // Calculer le profil
+  var profile = 'reactif';
+  if(scores.a >= scores.r && scores.a >= scores.f) profile = 'anxieux';
+  else if(scores.f >= scores.r && scores.f >= scores.a) profile = 'frustre';
+
+  try{
+    sessionStorage.setItem('woufup_scores', JSON.stringify(scores));
+    sessionStorage.setItem('woufup_profile', profile);
+  }catch(e){}
+
+  // Afficher l'écran de chargement
+  showScreen('q-loading');
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('encourageMsg').classList.add('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  // Animer les étapes une par une
+  var steps = ['ls0','ls1','ls2'];
+  var delays = [800, 1800, 2800];
+  steps.forEach(function(id, idx){
+    setTimeout(function(){
+      document.getElementById(id).classList.add('done');
+      document.getElementById(id).querySelector('.load-step-icon').textContent = '✓';
+    }, delays[idx]);
+  });
+
+  // Rediriger vers la fiche
+  setTimeout(function(){
+    window.location.href = '/fiche-'+profile+'.html';
+  }, 4000);
+}
+
+// Utilitaire : afficher un écran
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  var el = document.getElementById(id);
+  if(el) el.classList.add('active');
+}
+
+// Barre de progression
+function updateProgress(step, total){
+  var pct = Math.round((step/total)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressPct').textContent = pct+'%';
+}
+
+// Message d'encouragement
+function showEncourage(msg){
+  var el = document.getElementById('encourageMsg');
+  if(msg){
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  } else {
+    el.classList.add('hidden');
   }
 }
-function showEmail(){
-  if(!answers[6])return;
-  var v=answers[6];
-  if(v!=='n')scores[v]=(scores[v]||0)+1;
-  document.getElementById('q6').classList.remove('active');
-  document.getElementById('qemail').classList.add('active');
-  document.getElementById('steps').style.display='none';
-}
-function submitEmail(){
-  var name=document.getElementById('inp-name').value.trim()||'ton chien';
-  var email=document.getElementById('inp-email').value.trim();
-  if(!email||!email.includes('@')){alert('Merci d\'entrer un email valide.');return;}
+
+// Envoi lead Make (webhook Brevo)
+function sendLead(name, email){
+  var webhookUrl = 'MAKE_WEBHOOK_URL'; // ← Remplacer par l'URL Make réelle
+  if(!webhookUrl || webhookUrl === 'MAKE_WEBHOOK_URL') return;
   try{
-    sessionStorage.setItem('woufup_name',name);
-    sessionStorage.setItem('woufup_email',email);
-    sessionStorage.setItem('woufup_scores',JSON.stringify(scores));
-    var profile=scores.r>=scores.a&&scores.r>=scores.f?'reactif':(scores.a>=scores.f?'anxieux':'frustre');
-    sessionStorage.setItem('woufup_profile',profile);
-    window.location.href='/fiche-'+profile+'.html';
-  }catch(e){window.location.href='/fiche-reactif.html';}
+    fetch(webhookUrl, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        source: 'woufup-quiz',
+        timestamp: new Date().toISOString()
+      })
+    }).catch(function(){});
+  }catch(e){}
 }
 </script>
+
 </body>
 </html>
