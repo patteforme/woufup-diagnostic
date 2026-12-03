@@ -478,7 +478,7 @@ function showEncourage(msg){
 
 // Envoi lead Make (webhook Brevo)
 function sendLead(name, email){
-  var webhookUrl = 'MAKE_WEBHOOK_URL'; // ← Remplacer par l'URL Make réelle
+  var webhookUrl = 'https://hook.eu1.make.com/37fpobvkcal3zijy7v7009094ekwitih';
   if(!webhookUrl || webhookUrl === 'MAKE_WEBHOOK_URL') return;
   try{
     fetch(webhookUrl, {
