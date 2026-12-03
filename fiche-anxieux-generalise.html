@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoufUp – Profil Anxieux Généralisé</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#00284F;--sky:#7FC4F7;--gold:#F4BD45;--orange:#FF6C22;--cream:#F4F2ED;--white:#FFFFFF;--text-soft:rgba(0,40,79,.55);--border:rgba(0,40,79,.1);--profile-color:#7FC4F7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased}
+nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;height:60px;display:flex;align-items:center}
+.nav-inner{max-width:720px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-tagline{font-size:.68rem;font-weight:800;color:var(--text-soft);letter-spacing:.07em;text-transform:uppercase}
+.hero-result{background:var(--navy);padding:52px 24px 44px;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(127,196,247,.12);border:1px solid rgba(127,196,247,.25);border-radius:50px;padding:5px 16px;font-size:.7rem;font-weight:900;color:var(--sky);text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
+.hero-result h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.65rem,5vw,2.4rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:10px}
+.hero-result h1 em{color:var(--gold);font-style:italic}
+.profile-name-pill{display:inline-flex;align-items:center;gap:10px;background:var(--sky);color:var(--navy);border-radius:50px;padding:10px 24px;font-size:.9rem;font-weight:900;margin-bottom:28px}
+.hero-sub{font-size:.9rem;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 20px;line-height:1.6}
+.author-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:8px 18px;font-size:.75rem;font-weight:700;color:rgba(255,255,255,.75)}
+.author-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:.6rem;font-weight:900;flex-shrink:0}
+.content-wrap{max-width:640px;margin:0 auto;padding:0 20px 100px}
+.dog-banner{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin:28px 0;display:flex;align-items:center;gap:16px;box-shadow:0 2px 16px rgba(0,40,79,.06)}
+.dog-paw{width:44px;height:44px;border-radius:50%;background:rgba(127,196,247,.1);border:2px solid var(--sky);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.dog-banner-text p{font-size:.8rem;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.dog-banner-text strong{font-size:1.05rem;font-weight:900;color:var(--navy)}
+.vet-alert{background:#f0f7ff;border:1.5px solid rgba(127,196,247,.5);border-radius:14px;padding:18px 22px;margin:0 0 20px}
+.vet-alert-title{font-size:.85rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+.vet-alert p{font-size:.82rem;color:rgba(0,40,79,.75);line-height:1.55;font-weight:700}
+.section{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-bottom:16px;box-shadow:0 2px 16px rgba(0,40,79,.05)}
+.section-eyebrow{font-size:.65rem;font-weight:900;color:var(--sky);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.section h2{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;font-weight:900;color:var(--navy);margin-bottom:14px;line-height:1.3}
+.section p{font-size:.88rem;color:rgba(0,40,79,.75);line-height:1.7;margin-bottom:10px}
+.section p:last-child{margin-bottom:0}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.diag-item{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.diag-label{font-size:.62rem;font-weight:900;color:var(--text-soft);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.diag-value{font-size:.88rem;font-weight:800;color:var(--navy);line-height:1.3}
+.cause-list,.plan-list,.error-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.cause-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--cream);border-radius:12px;border:1px solid var(--border)}
+.cause-num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--white);font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.cause-text{font-size:.85rem;font-weight:700;color:var(--navy);line-height:1.5}
+.cause-text em{font-style:normal;color:var(--sky);font-weight:900}
+.plan-step{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--cream);border-radius:12px;border:1.5px solid transparent;transition:border-color .2s}
+.plan-step:hover{border-color:var(--gold)}
+.step-icon{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-content strong{display:block;font-size:.88rem;font-weight:900;color:var(--navy);margin-bottom:4px;line-height:1.3}
+.step-content span{font-size:.8rem;font-weight:600;color:var(--text-soft);line-height:1.5}
+.error-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#f8faff;border:1px solid rgba(127,196,247,.22);border-radius:10px}
+.error-x{font-size:.85rem;font-weight:900;color:var(--sky);flex-shrink:0;line-height:1.6}
+.error-text{font-size:.82rem;font-weight:700;color:var(--navy);line-height:1.5}
+.ressenti-box{background:linear-gradient(135deg,rgba(0,40,79,.03),rgba(127,196,247,.07));border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:4px}
+.ressenti-box p{font-size:.88rem;font-weight:700;color:var(--navy);line-height:1.65;font-style:italic}
+.cta-section{background:var(--navy);border-radius:24px;padding:36px 28px;text-align:center;margin-top:12px}
+.cta-eyebrow{font-size:.68rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.cta-section h2{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:900;color:var(--white);margin-bottom:12px;line-height:1.3}
+.cta-section p{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:24px;line-height:1.6}
+.cta-features{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;text-align:left}
+.cta-feat{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;color:rgba(255,255,255,.8)}
+.cta-check{width:20px;height:20px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--navy);font-weight:900;flex-shrink:0}
+.btn-cta{background:var(--orange);color:var(--white);border:none;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;width:100%;text-decoration:none;display:block;transition:all .2s;box-shadow:0 4px 24px rgba(255,108,34,.35)}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,108,34,.5)}
+.cta-reassure{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:12px;font-weight:700}
+@media(max-width:480px){.content-wrap{padding:0 14px 80px}.diag-grid{grid-template-columns:1fr}.section,.cta-section{padding:22px 18px}}
+</style>
+</head>
+<body>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none"><img src="/logo.png" alt="WoufUp" style="height:38px;width:auto"></a>
+    <span class="nav-tagline">Diagnostic comportemental · Résultats</span>
+  </div>
+</nav>
+<div class="hero-result">
+  <div class="hero-eyebrow">Profil identifié</div>
+  <h1>Votre chien est<br><em>Anxieux généralisé</em></h1>
+  <div class="profile-name-pill">🌊 Profil Anxieux Généralisé</div>
+  <p class="hero-sub">Un chien qui vit en état d'alerte permanent — partout, tout le temps. L'anxiété généralisée n'est pas liée à un contexte précis : c'est l'état de base de son système nerveux.</p>
+  <div class="author-badge">
+    <div class="author-avatar">M</div>
+    <span>Analyse par Morgane B. · Éducatrice comportementaliste canine</span>
+  </div>
+</div>
+<div class="content-wrap">
+  <div class="dog-banner">
+    <div class="dog-paw">🐾</div>
+    <div class="dog-banner-text">
+      <p>Diagnostic établi pour</p>
+      <strong id="dogNameDisplay">votre chien</strong>
+    </div>
+  </div>
+  <div class="vet-alert">
+    <div class="vet-alert-title">🔎 Note importante pour ce profil</div>
+    <p>L'anxiété généralisée sévère peut bénéficier d'un soutien vétérinaire comportemental en complément du travail éducatif. Dans les cas intenses, un traitement médical temporaire peut créer la fenêtre nécessaire pour que le travail comportemental devienne possible. Je vous encourage à en parler avec votre vétérinaire.</p>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce que j'observe</div>
+    <h2>L'anxiété généralisée : partout, tout le temps</h2>
+    <p>Contrairement à l'anxiété de séparation (déclenchée par l'absence) ou à la réactivité (déclenchée par un stimulus précis), l'anxieux généralisé vit dans un état de tension chronique qui n'a pas de déclencheur unique. Il est difficile à lire, car il s'agite pour des raisons variées, dans des contextes variés, avec une intensité variable.</p>
+    <p>Ce chien surveille l'environnement en permanence, se raidit pour un rien, ne se pose jamais vraiment, mange peu ou mange trop vite, peut présenter des stéréotypies (tourner en rond, attraper sa queue, lécher compulsivement). Son seuil de tolérance à la frustration est bas, et son système nerveux passe du 0 au 100 très facilement.</p>
+    <div class="diag-grid">
+      <div class="diag-item"><div class="diag-label">Profil dominant</div><div class="diag-value">Hypervigilance chronique — état d'alerte permanent sans déclencheur fixe</div></div>
+      <div class="diag-item"><div class="diag-label">Comportements clés</div><div class="diag-value">Surveille tout, se raidit souvent, ne se détend jamais vraiment</div></div>
+      <div class="diag-item"><div class="diag-label">Contextes touchés</div><div class="diag-value">Partout — maison, dehors, avec vous, sans vous</div></div>
+      <div class="diag-item"><div class="diag-label">Impact quotidien</div><div class="diag-value">Épuisant pour lui et pour vous — difficile de prévoir les crises</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce qui se passe vraiment</div>
+    <h2>Les causes profondes que j'identifie</h2>
+    <div class="cause-list">
+      <div class="cause-item"><div class="cause-num">1</div><div class="cause-text"><em>Un niveau de cortisol de base très élevé</em> — ce chien ne redescend jamais à zéro. Son système nerveux autonome reste en mode alerte même dans les moments calmes. Chaque nouvelle stimulation s'ajoute à un capital émotionnel déjà épuisé.</div></div>
+      <div class="cause-item"><div class="cause-num">2</div><div class="cause-text"><em>Une socialisation incomplète ou des traumatismes multiples</em> — l'anxiété généralisée se construit souvent sur une série de petits échecs non résolus : des situations qui ont généré de la peur sans sortie possible, des punitions répétées, un environnement imprévisible.</div></div>
+      <div class="cause-item"><div class="cause-num">3</div><div class="cause-text"><em>Un environnement chroniquement chaotique ou instable</em> — un foyer avec des tensions, des horaires très variables, des règles incohérentes contribuent à l'anxiété généralisée. Le chien n'a pas de repères stables sur lesquels s'appuyer.</div></div>
+      <div class="cause-item"><div class="cause-num">4</div><div class="cause-text"><em>Une prédisposition génétique</em> — certaines lignées sont sélectionnées pour une vigilance accrue. Les chiens de berger, certains terriers, et des chiens issus d'élevages à haute productivité présentent statistiquement plus d'anxiété généralisée.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Par où commencer</div>
+    <h2>Votre premier plan d'action concret</h2>
+    <div class="plan-list">
+      <div class="plan-step"><div class="step-icon">1</div><div class="step-content"><strong>Établir une routine ultra-prévisible</strong><span>L'anxieux généralisé a besoin de prévisibilité pour se sécuriser. Horaires stables pour les repas, les sorties, les temps de repos. Moins l'environnement est surprenant, moins le système nerveux est sollicité inutilement. La routine est thérapeutique pour ce chien.</span></div></div>
+      <div class="plan-step"><div class="step-icon">2</div><div class="step-content"><strong>Réduire la stimulation totale — pas l'augmenter</strong><span>Contre-intuitif mais essentiel : un chien anxieux généralisé a souvent trop de stimulations (trop de sorties, trop d'interactions, trop de bruit). Créez des espaces de calme : un coin refuge à lui, des temps sans interaction imposée, des promenades olfactives lentes plutôt que sportives.</span></div></div>
+      <div class="plan-step"><div class="step-icon">3</div><div class="step-content"><strong>Mastication quotidienne</strong><span>La mastication active le système parasympathique (repos et digestion) et baisse activement le cortisol. Kong garni, bois de cerf, peau de buffle — 15 à 30 minutes par jour minimum. C'est l'une des interventions les plus documentées pour l'anxiété chronique canine.</span></div></div>
+      <div class="plan-step"><div class="step-icon">4</div><div class="step-content"><strong>Apprentissage de la décontraction — le « relax » enseigné</strong><span>Le relax conditionné (apprendre au chien à se détendre sur signal) est un outil puissant pour ce profil. Sur un tapis désigné, dans un contexte très calme, récompensez chaque signe de décontraction physique (soupir, appui de la tête, muscles relâchés). Progressivement, le tapis devient un signal de repos.</span></div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce qui n'aide pas</div>
+    <h2>Les erreurs à éviter absolument</h2>
+    <div class="error-list">
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Faire « plus » pour le fatiguer — un chien anxieux que l'on épuise physiquement est un chien encore plus réactif le lendemain. La fatigue physique sans repos nerveux augmente le cortisol, elle ne le baisse pas.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Multiplier les cours collectifs — un environnement avec plusieurs chiens, des exercices variés et des inconnues est une source de stress supplémentaire pour ce profil. L'individuel calme est préférable.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Tenter de tout désensibiliser à la fois — l'anxieux généralisé a des déclencheurs multiples. Vouloir tout travailler en même temps sature le système. Choisissez un déclencheur prioritaire, travaillez-le, laissez consolider.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Considérer que c'est « son caractère » sans chercher à améliorer — l'anxiété généralisée n'est pas un trait de caractère immuable. Avec le bon protocole, les résultats sont réels, même si le chemin est plus long.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce que je veux vous dire</div>
+    <h2>Un mot sur ce que vous vivez</h2>
+    <div class="ressenti-box">
+      <p>Vivre avec un chien anxieux généralisé est épuisant d'une manière que peu de gens comprennent. Vous êtes en alerte constante, vous anticipez tout, vous gérez les crises depuis des mois. Peut-être que vous commencez à douter de vous, à vous demander si vous avez fait quelque chose de mal. Vous n'avez pas raté votre chien. Vous avez un chien dont le système nerveux a besoin d'aide — exactement comme certains humains ont besoin de soutien pour gérer l'anxiété chronique. C'est un chemin, pas un défaut.</p>
+    </div>
+  </div>
+  <div class="cta-section">
+    <div class="cta-eyebrow">Passer à l'étape suivante</div>
+    <h2>Protocole personnalisé<br>Anxieux Généralisé</h2>
+    <p>L'anxiété généralisée demande un protocole sur mesure : chaque chien a ses déclencheurs, ses seuils, ses ressources. Le diagnostic complet vous donne une carte précise.</p>
+    <div class="cta-features">
+      <div class="cta-feat"><div class="cta-check">✓</div>Évaluation du niveau d'anxiété et des déclencheurs multiples</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Protocole de réduction du stress global — semaine par semaine</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Exercices de décontraction conditionnée en vidéo</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Recommandations sur l'enrichissement et l'environnement</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Suivi par Morgane B. · Éducatrice comportementaliste</div>
+    </div>
+    <a href="https://tally.so/r/XxQJaY" class="btn-cta">Démarrer le diagnostic complet →</a>
+    <p class="cta-reassure">Accès immédiat · PDF téléchargeable · Approche 100% bienveillante</p>
+  </div>
+</div>
+<script>
+(function(){var name='';try{name=sessionStorage.getItem('woufup_name')||'';}catch(e){}if(name&&name!=='votre chien'){document.getElementById('dogNameDisplay').textContent=name;}})();
+</script>
+</body>
+</html>
