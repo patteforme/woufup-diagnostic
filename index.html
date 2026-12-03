@@ -127,6 +127,9 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .reassurance-item svg{flex-shrink:0;color:var(--gold)}
 .offre-later{text-align:center;margin-top:16px}
 .offre-later a{font-size:.75rem;font-weight:700;color:var(--text-soft);text-decoration:underline;cursor:pointer}
+.btn-bonus{display:none;width:100%;margin-top:10px;border:1.5px solid var(--gold);background:rgba(244,189,69,.1);color:var(--navy);border-radius:50px;padding:10px;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:900;cursor:pointer;transition:all .2s}
+.btn-bonus:hover{background:rgba(244,189,69,.2)}
+.btn-bonus.visible{display:block;animation:popIn .22s cubic-bezier(.34,1.56,.64,1) both}
 
 /* LOADING */
 .loading-screen{text-align:center;padding:60px 20px}
@@ -325,6 +328,25 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
     </div>
   </div>
 
+  <!-- ECRAN POST-PAIEMENT -->
+  <div id="q-merci-paiement" class="screen">
+    <div class="offre-card" style="text-align:center">
+      <div style="font-size:2.5rem;margin-bottom:16px">🎉</div>
+      <div class="offre-eyebrow" style="justify-content:center">Paiement confirmé</div>
+      <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:12px;line-height:1.3">Merci ! Passons maintenant au questionnaire complet.</h2>
+      <p style="font-size:.86rem;color:var(--text-soft);margin-bottom:24px;line-height:1.6">Pour que Morgane puisse rédiger votre bilan personnalisé, répondez maintenant aux questions détaillées sur votre chien. Comptez 10 à 15 minutes.</p>
+      <div style="background:rgba(0,40,79,.03);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:24px;text-align:left">
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+          <li style="font-size:.8rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px"><span class="check">✓</span>Histoire et environnement de vie</li>
+          <li style="font-size:.8rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px"><span class="check">✓</span>Comportements précis et contextes déclencheurs</li>
+          <li style="font-size:.8rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px"><span class="check">✓</span>Vos objectifs et ce que vous avez déjà essayé</li>
+        </ul>
+      </div>
+      <a href="https://tally.so/r/XxQJaY" style="display:block;background:var(--orange);color:#fff;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:.97rem;font-weight:900;text-decoration:none;box-shadow:0 4px 20px rgba(255,108,34,.3);transition:all .2s">Remplir le questionnaire complet →</a>
+      <p style="font-size:.72rem;color:var(--text-soft);margin-top:14px;font-weight:700">Votre bilan vous sera envoyé par email dans les 24h après réception du questionnaire.</p>
+    </div>
+  </div>
+
   <!-- PAGE OFFRE avec timer -->
   <div id="q-offre" class="screen">
     <div class="offre-card">
@@ -393,6 +415,8 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
           Rédigé par Morgane B., éducatrice comportementaliste canine
         </div>
       </div>
+
+      <button class="btn-bonus" id="btnBonus" onclick="addBonusTime()">⏳ Prolonger de 5 minutes (une seule fois)</button>
 
       <div class="offre-later">
         <a onclick="skipOffre()">Non merci, continuer sans bilan complet</a>
@@ -600,7 +624,23 @@ var STRIPE = {
 
 var timerInterval = null;
 var timerExpired = false;
+var bonusUsed = false;
 var TIMER_SECONDS = 15 * 60; // 15 minutes
+
+// Détection retour post-paiement Stripe
+(function checkStripeReturn(){
+  try{
+    var params = new URLSearchParams(window.location.search);
+    var plan = params.get('plan');
+    if(plan === 'essentiel' || plan === 'complet'){
+      // Paiement confirmé → afficher le questionnaire complet
+      sessionStorage.setItem('woufup_plan', plan);
+      document.addEventListener('DOMContentLoaded', function(){
+        showPostPaiement(plan);
+      });
+    }
+  }catch(e){}
+})();
 
 // Profils à afficher dans la page offre
 var OFFRE_PROFILS = {
@@ -646,12 +686,37 @@ function startTimer(){
   timerInterval = setInterval(function(){
     secondsLeft--;
     updateTimerDisplay(secondsLeft);
+    // Afficher le bouton bonus à 2 minutes restantes (une seule fois)
+    if(secondsLeft === 120 && !bonusUsed){
+      document.getElementById('btnBonus').classList.add('visible');
+    }
     if(secondsLeft <= 0){
       clearInterval(timerInterval);
       timerExpired = true;
+      document.getElementById('btnBonus').classList.remove('visible');
       expireTimer();
     }
   }, 1000);
+}
+
+function addBonusTime(){
+  if(bonusUsed) return;
+  bonusUsed = true;
+  var btn = document.getElementById('btnBonus');
+  btn.classList.remove('visible');
+  // Relancer le timer depuis 5 minutes
+  clearInterval(timerInterval);
+  timerExpired = false;
+  TIMER_SECONDS = 5 * 60;
+  startTimer();
+  // Remettre les prix réduits si expirés
+  document.getElementById('prix-essentiel').textContent = '27€';
+  document.getElementById('prix-essentiel-normal').textContent = '37€';
+  document.getElementById('prix-complet').textContent = '47€';
+  document.getElementById('prix-complet-normal').textContent = '57€';
+  var band = document.querySelector('.timer-band');
+  band.style.background = 'linear-gradient(90deg,#c0392b,#e74c3c)';
+  band.querySelector('span').textContent = '⏱ Dernière chance — offre valable encore';
 }
 
 function updateTimerDisplay(s){
@@ -686,6 +751,14 @@ function skipOffre(){
   showScreen('q7');
   updateProgress(8, 13);
   showEncourage('Continuez, vous y êtes presque !');
+  scrollTop();
+}
+
+function showPostPaiement(plan){
+  // Cacher la nav normale, montrer l'écran post-paiement
+  document.getElementById('progressWrap').style.display='block';
+  updateProgress(8,13);
+  showScreen('q-merci-paiement');
   scrollTop();
 }
 
