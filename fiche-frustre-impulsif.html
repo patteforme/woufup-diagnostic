@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoufUp – Profil Frustré-Impulsif</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#00284F;--sky:#7FC4F7;--gold:#F4BD45;--orange:#FF6C22;--cream:#F4F2ED;--white:#FFFFFF;--text-soft:rgba(0,40,79,.55);--border:rgba(0,40,79,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased}
+nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;height:60px;display:flex;align-items:center}
+.nav-inner{max-width:720px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-tagline{font-size:.68rem;font-weight:800;color:var(--text-soft);letter-spacing:.07em;text-transform:uppercase}
+.hero-result{background:var(--navy);padding:52px 24px 44px;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,108,34,.12);border:1px solid rgba(255,108,34,.25);border-radius:50px;padding:5px 16px;font-size:.7rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
+.hero-result h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.65rem,5vw,2.4rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:10px}
+.hero-result h1 em{color:var(--gold);font-style:italic}
+.profile-name-pill{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:var(--white);border-radius:50px;padding:10px 24px;font-size:.9rem;font-weight:900;margin-bottom:28px}
+.hero-sub{font-size:.9rem;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 20px;line-height:1.6}
+.author-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:8px 18px;font-size:.75rem;font-weight:700;color:rgba(255,255,255,.75)}
+.author-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:.6rem;font-weight:900;flex-shrink:0}
+.content-wrap{max-width:640px;margin:0 auto;padding:0 20px 100px}
+.dog-banner{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin:28px 0;display:flex;align-items:center;gap:16px;box-shadow:0 2px 16px rgba(0,40,79,.06)}
+.dog-paw{width:44px;height:44px;border-radius:50%;background:rgba(255,108,34,.08);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.dog-banner-text p{font-size:.8rem;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.dog-banner-text strong{font-size:1.05rem;font-weight:900;color:var(--navy)}
+.alert-safety{background:#fff5f5;border:1.5px solid #ffcdd2;border-radius:14px;padding:18px 22px;margin:0 0 20px;display:none}
+.alert-safety-title{font-size:.85rem;font-weight:900;color:#c62828;margin-bottom:6px}
+.alert-safety p{font-size:.82rem;color:#b71c1c;line-height:1.55;font-weight:700}
+.section{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-bottom:16px;box-shadow:0 2px 16px rgba(0,40,79,.05)}
+.section-eyebrow{font-size:.65rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.section h2{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;font-weight:900;color:var(--navy);margin-bottom:14px;line-height:1.3}
+.section p{font-size:.88rem;color:rgba(0,40,79,.75);line-height:1.7;margin-bottom:10px}
+.section p:last-child{margin-bottom:0}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.diag-item{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.diag-label{font-size:.62rem;font-weight:900;color:var(--text-soft);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.diag-value{font-size:.88rem;font-weight:800;color:var(--navy);line-height:1.3}
+.cause-list,.plan-list,.error-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.cause-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--cream);border-radius:12px;border:1px solid var(--border)}
+.cause-num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--white);font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.cause-text{font-size:.85rem;font-weight:700;color:var(--navy);line-height:1.5}
+.cause-text em{font-style:normal;color:var(--orange);font-weight:900}
+.plan-step{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--cream);border-radius:12px;border:1.5px solid transparent;transition:border-color .2s}
+.plan-step:hover{border-color:var(--gold)}
+.step-icon{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-content strong{display:block;font-size:.88rem;font-weight:900;color:var(--navy);margin-bottom:4px;line-height:1.3}
+.step-content span{font-size:.8rem;font-weight:600;color:var(--text-soft);line-height:1.5}
+.error-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#fff9f5;border:1px solid rgba(255,108,34,.18);border-radius:10px}
+.error-x{font-size:.85rem;font-weight:900;color:var(--orange);flex-shrink:0;line-height:1.6}
+.error-text{font-size:.82rem;font-weight:700;color:var(--navy);line-height:1.5}
+.ressenti-box{background:linear-gradient(135deg,rgba(0,40,79,.03),rgba(255,108,34,.05));border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:4px}
+.ressenti-box p{font-size:.88rem;font-weight:700;color:var(--navy);line-height:1.65;font-style:italic}
+.cta-section{background:var(--navy);border-radius:24px;padding:36px 28px;text-align:center;margin-top:12px}
+.cta-eyebrow{font-size:.68rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.cta-section h2{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:900;color:var(--white);margin-bottom:12px;line-height:1.3}
+.cta-section p{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:24px;line-height:1.6}
+.cta-features{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;text-align:left}
+.cta-feat{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;color:rgba(255,255,255,.8)}
+.cta-check{width:20px;height:20px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--navy);font-weight:900;flex-shrink:0}
+.btn-cta{background:var(--orange);color:var(--white);border:none;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;width:100%;text-decoration:none;display:block;transition:all .2s;box-shadow:0 4px 24px rgba(255,108,34,.35)}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,108,34,.5)}
+.cta-reassure{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:12px;font-weight:700}
+@media(max-width:480px){.content-wrap{padding:0 14px 80px}.diag-grid{grid-template-columns:1fr}.section,.cta-section{padding:22px 18px}}
+</style>
+</head>
+<body>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none"><img src="/logo.png" alt="WoufUp" style="height:38px;width:auto"></a>
+    <span class="nav-tagline">Diagnostic comportemental · Résultats</span>
+  </div>
+</nav>
+<div class="hero-result">
+  <div class="hero-eyebrow">Profil identifié</div>
+  <h1>Votre chien est<br><em>Frustré-Impulsif</em></h1>
+  <div class="profile-name-pill">🔥 Profil Frustré-Impulsif</div>
+  <p class="hero-sub">Un chien qui veut tout, tout de suite — et qui ne supporte pas qu'on lui dise non. L'impulsivité n'est pas un défaut de caractère, c'est un déficit d'autocontrôle qui se travaille.</p>
+  <div class="author-badge">
+    <div class="author-avatar">M</div>
+    <span>Analyse par Morgane B. · Éducatrice comportementaliste canine</span>
+  </div>
+</div>
+<div class="content-wrap">
+  <div class="dog-banner">
+    <div class="dog-paw">🔥</div>
+    <div class="dog-banner-text">
+      <p>Diagnostic établi pour</p>
+      <strong id="dogNameDisplay">votre chien</strong>
+    </div>
+  </div>
+  <div class="alert-safety" id="alertSafety">
+    <div class="alert-safety-title">⚠ Point important avant de commencer</div>
+    <p>Un frustré-impulsif qui a déjà mordu signale un déficit d'autocontrôle qui nécessite un encadrement professionnel en face à face. Ce diagnostic vous donne les clés de compréhension, mais le protocole de gestion du risque doit être construit avec un professionnel.</p>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce que j'observe</div>
+    <h2>L'impulsivité : quand le frein ne répond plus</h2>
+    <p>Le chien frustré-impulsif a un problème d'inhibition comportementale — le frein entre l'impulsion et l'action est trop faible. Il voit quelque chose qu'il veut : il fonce. Il est contrarié : il réagit. Il est excité : il ne peut plus s'arrêter. Ce n'est pas de la mauvaise volonté, c'est une difficulté neurologique à inhiber les réponses automatiques.</p>
+    <p>Ce profil se distingue de l'hyperactif-frustré : ce chien peut se poser, il peut être calme dans certains contextes — mais dès qu'il y a un enjeu (nourriture, jeu, interaction avec un autre chien), il perd le contrôle de lui-même. La frustration le déborde.</p>
+    <div class="diag-grid">
+      <div class="diag-item"><div class="diag-label">Profil dominant</div><div class="diag-value">Déficit d'autocontrôle — incapable d'inhiber ses impulsions sous excitation</div></div>
+      <div class="diag-item"><div class="diag-label">Comportements clés</div><div class="diag-value">Saute, arrache, mord en jouant trop fort, aboie quand frustré, tire fort</div></div>
+      <div class="diag-item"><div class="diag-label">Déclencheur principal</div><div class="diag-value">La frustration : ne pas avoir ce qu'il veut immédiatement</div></div>
+      <div class="diag-item"><div class="diag-label">Hors enjeux</div><div class="diag-value">Peut être calme, affectueux, coopératif — le problème est contextuel</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce qui se passe vraiment</div>
+    <h2>Les causes profondes que j'identifie</h2>
+    <div class="cause-list">
+      <div class="cause-item"><div class="cause-num">1</div><div class="cause-text"><em>Un manque d'apprentissage précoce de la frustration</em> — un chiot qui obtient tout ce qu'il veut dès qu'il le demande n'apprend jamais à tolérer l'attente. La capacité à différer la gratification s'apprend entre 8 et 18 semaines — si cette fenêtre est ratée, le déficit s'installe.</div></div>
+      <div class="cause-item"><div class="cause-num">2</div><div class="cause-text"><em>Des jeux sans règles claires</em> — les jeux de lutte, le tug sans signal d'arrêt, les jeux de mordillement permis jeune : autant de situations qui apprennent au chien que l'escalade est acceptable, que mordre fort « ça passe ». Les limites de la frustration se définissent dans le jeu.</div></div>
+      <div class="cause-item"><div class="cause-num">3</div><div class="cause-text"><em>Un renforcement de l'impulsivité</em> — si quand il saute vous lui donnez de l'attention, si quand il aboie vous lui ouvrez la porte, si quand il arrache la friandise il l'obtient : son cerveau retient que l'impulsivité paie. Pas de sa faute — il suit la logique du renforcement.</div></div>
+      <div class="cause-item"><div class="cause-num">4</div><div class="cause-text"><em>Une gestion incohérente</em> — « parfois c'est ok, parfois non » est la pire configuration pour un frustré-impulsif. L'incohérence augmente la frustration (il ne comprend pas les règles) et entretient les comportements de test permanents.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Par où commencer</div>
+    <h2>Votre premier plan d'action concret</h2>
+    <div class="plan-list">
+      <div class="plan-step"><div class="step-icon">1</div><div class="step-content"><strong>Exercices d'autocontrôle quotidiens — court et intense</strong><span>5 à 10 minutes par jour d'exercices spécifiques : laisser tomber volontairement une friandise à terre et attendre le signal pour y aller ; s'asseoir avant que la balle soit lancée ; attendre que la gamelle soit posée. Ces exercices entraînent directement le frein neural.</span></div></div>
+      <div class="plan-step"><div class="step-icon">2</div><div class="step-content"><strong>Supprimer la récompense de l'impulsivité — systématiquement</strong><span>Pas de punition — juste l'absence totale de récompense. Il saute ? Vous vous retournez. Il arrache la friandise ? La main se ferme, la friandise disparaît. Il aboie pour jouer ? Le jeu s'arrête. La règle est absolue et cohérente — tous les membres du foyer appliquent la même chose.</span></div></div>
+      <div class="plan-step"><div class="step-icon">3</div><div class="step-content"><strong>Restructurer les jeux — introduire des pauses et des signaux</strong><span>Le tug est excellent pour ce profil — mais avec des règles strictes : signal de départ, signal d'arrêt, pause obligatoire de 5 secondes au milieu. Le chien apprend à s'autoréguler dans le jeu — ce qui se transfère dans la vie quotidienne.</span></div></div>
+      <div class="plan-step"><div class="step-icon">4</div><div class="step-content"><strong>Anticiper les situations à risque</strong><span>Identifiez les contextes où il perd le contrôle (accueil des visiteurs, heure du repas, sortie en laisse). Mettez en place un protocole avant la situation, pas pendant. Par exemple : assis calme pendant 5 secondes avant l'ouverture de la porte — chaque jour, jusqu'à ce que ça devienne le réflexe.</span></div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce qui n'aide pas</div>
+    <h2>Les erreurs à éviter absolument</h2>
+    <div class="error-list">
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Céder à la frustration pour avoir la paix — c'est la première chose que les gens font, et la première chose qui empire le problème. Chaque cession apprend au chien que la frustration intense fonctionne.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Être incohérent sur les règles — vous êtes le seul à tenir la règle mais pas votre conjoint·e, pas les enfants, pas les amis de passage ? Le chien ne comprend pas les règles et teste en permanence. L'unanimité du foyer est non-négociable.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Punir l'impulsivité dans l'émotion — crier, pousser, tirer sur la laisse quand il est déjà en état d'excitation maximale n'enseigne rien. Ça ajoute de l'adrénaline à l'adrénaline. Les apprentissages se font hors des crises, pas dedans.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Laisser les jeux de lutte sans règles — les jeux de lutte avec contact physique fort, les jeux de course-poursuite sans signal d'arrêt alimentent l'impulsivité. Ce ne sont pas les jeux en eux-mêmes le problème — c'est l'absence de cadre.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce que je veux vous dire</div>
+    <h2>Un mot sur ce que vous vivez</h2>
+    <div class="ressenti-box">
+      <p>Vous avez peut-être l'impression que votre chien vous teste, qu'il fait exprès, qu'il « sait très bien ce qu'il fait ». Je comprends cette impression — mais son cerveau ne fonctionne pas comme ça. L'impulsivité est une difficulté réelle, pas une stratégie de manipulation. Et la bonne nouvelle, c'est que l'autocontrôle s'apprend à tout âge. Les résultats avec ce profil peuvent être spectaculaires en quelques semaines de travail régulier et cohérent.</p>
+    </div>
+  </div>
+  <div class="cta-section">
+    <div class="cta-eyebrow">Passer à l'étape suivante</div>
+    <h2>Protocole personnalisé<br>Frustré-Impulsif</h2>
+    <p>L'autocontrôle s'enseigne — mais il faut un protocole précis, progressif, et adapté à votre chien. Le diagnostic complet vous donne cette feuille de route.</p>
+    <div class="cta-features">
+      <div class="cta-feat"><div class="cta-check">✓</div>Évaluation du niveau d'impulsivité et des déclencheurs</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Protocole d'autocontrôle semaine par semaine</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Exercices vidéo en situation réelle (repas, accueil, laisse)</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Guide pour uniformiser les règles dans tout le foyer</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Suivi par Morgane B. · Éducatrice comportementaliste</div>
+    </div>
+    <a href="https://tally.so/r/XxQJaY" class="btn-cta">Démarrer le diagnostic complet →</a>
+    <p class="cta-reassure">Accès immédiat · PDF téléchargeable · Approche 100% bienveillante</p>
+  </div>
+</div>
+<script>
+(function(){
+  var name='',contact='';
+  try{name=sessionStorage.getItem('woufup_name')||'';contact=sessionStorage.getItem('woufup_contact')||'';}catch(e){}
+  if(name&&name!=='votre chien'){document.getElementById('dogNameDisplay').textContent=name;}
+  if(contact==='franche'||contact==='legere'){document.getElementById('alertSafety').style.display='block';}
+})();
+</script>
+</body>
+</html>
