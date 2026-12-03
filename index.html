@@ -14,12 +14,10 @@
 html{scroll-behavior:smooth}
 body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;-webkit-font-smoothing:antialiased}
 
-/* NAV */
 nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;height:60px;display:flex;align-items:center}
 .nav-inner{max-width:720px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
 .nav-tagline{font-size:.68rem;font-weight:800;color:var(--text-soft);letter-spacing:.07em;text-transform:uppercase}
 
-/* HERO */
 .hero{background:var(--navy);padding:52px 24px 44px;text-align:center}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(244,189,69,.12);border:1px solid rgba(244,189,69,.25);border-radius:50px;padding:5px 16px;font-size:.7rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
 .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.65rem,5vw,2.5rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:14px;letter-spacing:-.01em}
@@ -31,10 +29,8 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .trust-item{display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.05em}
 .trust-dot{width:3px;height:3px;border-radius:50%;background:var(--gold)}
 
-/* QUIZ */
 .quiz-wrap{max-width:580px;margin:0 auto;padding:36px 20px 80px}
 
-/* PROGRESS BAR */
 .progress-wrap{margin-bottom:28px}
 .progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .progress-label span{font-size:.72rem;font-weight:900;color:var(--text-soft);text-transform:uppercase;letter-spacing:.07em}
@@ -42,11 +38,9 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .progress-bar{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
 .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--orange));border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1)}
 
-/* ENCOURAGEMENT */
 .encourage{text-align:center;font-size:.8rem;font-weight:800;color:var(--orange);letter-spacing:.04em;padding:4px 0 16px;min-height:28px;transition:opacity .3s}
 .encourage.hidden{opacity:0}
 
-/* QUESTION CARD */
 .q-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px 24px;box-shadow:0 2px 20px rgba(0,40,79,.06);margin-bottom:16px}
 .q-num{font-size:.65rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
 .q-text{font-family:'Playfair Display',Georgia,serif;font-size:1rem;font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:20px}
@@ -63,7 +57,18 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .screen.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* INTRO — prénom du chien */
+/* Champ texte libre */
+.q-textarea{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;font-family:'Nunito',sans-serif;font-size:.9rem;color:var(--navy);outline:none;transition:border-color .2s;resize:none;min-height:90px;margin-bottom:4px}
+.q-textarea:focus{border-color:var(--gold);background:#fffdf5}
+.q-textarea::placeholder{color:var(--text-soft);font-weight:600}
+.q-textarea-hint{font-size:.72rem;color:var(--text-soft);font-weight:700;margin-bottom:12px}
+
+/* ALERTE MORSURE */
+.alert-morsure{background:#fff5f5;border:1.5px solid #ffcdd2;border-radius:14px;padding:18px 20px;margin-top:12px;display:none}
+.alert-morsure-title{font-size:.82rem;font-weight:900;color:#c62828;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.alert-morsure p{font-size:.8rem;color:#b71c1c;line-height:1.5;font-weight:700}
+
+/* INTRO */
 .intro-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:36px 28px;box-shadow:0 2px 20px rgba(0,40,79,.06)}
 .intro-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,108,34,.08);border:1px solid rgba(255,108,34,.18);border-radius:50px;padding:5px 14px;font-size:.68rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px}
 .intro-card h2{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:10px;line-height:1.3}
@@ -77,7 +82,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .hint-row svg{flex-shrink:0;color:var(--gold)}
 .hint-row span{font-size:.75rem;font-weight:700;color:var(--text-soft);line-height:1.4}
 
-/* EMAIL CAPTURE mid-quiz */
+/* EMAIL CAPTURE */
 .email-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 2px 20px rgba(0,40,79,.06)}
 .email-ready{display:inline-flex;align-items:center;gap:8px;background:rgba(255,108,34,.08);border:1px solid rgba(255,108,34,.18);border-radius:50px;color:var(--orange);font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;padding:5px 14px;margin-bottom:18px}
 .email-card h2{font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;font-weight:900;color:var(--navy);margin-bottom:10px;line-height:1.3}
@@ -90,7 +95,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .btn-result:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,108,34,.45)}
 .privacy{font-size:.68rem;color:var(--text-soft);margin-top:10px;font-weight:700}
 
-/* LOADING SCREEN */
+/* LOADING */
 .loading-screen{text-align:center;padding:60px 20px}
 .loading-title{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:12px}
 .loading-sub{font-size:.85rem;color:var(--text-soft);margin-bottom:36px;line-height:1.5}
@@ -100,7 +105,6 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .load-step-icon{width:28px;height:28px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--navy);flex-shrink:0;transition:all .4s}
 .load-step.done .load-step-icon{background:var(--gold);color:var(--navy)}
 
-/* RESPONSIVE */
 @media(max-width:480px){
   .quiz-wrap{padding:28px 16px 60px}
   .q-card,.email-card,.intro-card{padding:22px 18px}
@@ -118,244 +122,312 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 </nav>
 
 <div class="hero">
-  <div class="hero-eyebrow">Diagnostic comportemental · 100% gratuit</div>
-  <h1>Votre chien vous parle.<br><em>Apprenez à le comprendre.</em></h1>
-  <p class="hero-sub">7 questions. Un profil comportemental précis.<br>Conçu par une éducatrice avec 5 ans de terrain et 400+ chiens accompagnés.</p>
+  <div class="hero-eyebrow">Pré-bilan comportemental · 100% gratuit</div>
+  <h1>Votre chien vous envoie des signaux.<br><em>Apprenez à les lire.</em></h1>
+  <p class="hero-sub">13 questions. Un profil comportemental précis parmi 6 profils distincts.<br>Conçu par une éducatrice comportementaliste avec 5 ans de terrain.</p>
   <div class="author-badge">
     <div class="author-avatar">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C6.07 1.5 4.5 3.07 4.5 5s1.57 3.5 3.5 3.5S11.5 6.93 11.5 5 9.93 1.5 8 1.5zm0 8.5C5.33 10 2 11.34 2 13v1h12v-1c0-1.66-3.33-3-6-3z" fill="currentColor"/></svg>
     </div>
-    <span>Morgane B. · Éducatrice comportementaliste canine · Marseille</span>
+    <span>Morgane B. · Éducatrice comportementaliste canine</span>
   </div>
   <div class="trust-row">
     <span class="trust-item"><span class="trust-dot"></span>Résultat immédiat</span>
-    <span class="trust-item"><span class="trust-dot"></span>Plan d'action personnalisé</span>
-    <span class="trust-item"><span class="trust-dot"></span>Approche bienveillante</span>
+    <span class="trust-item"><span class="trust-dot"></span>6 profils distincts</span>
+    <span class="trust-item"><span class="trust-dot"></span>Approche éthique &amp; bienveillante</span>
   </div>
 </div>
 
 <div class="quiz-wrap">
 
-  <!-- PROGRESS BAR -->
   <div class="progress-wrap" id="progressWrap" style="display:none">
     <div class="progress-label">
-      <span>Diagnostic en cours</span>
+      <span>Pré-bilan en cours</span>
       <strong id="progressPct">0%</strong>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
   </div>
   <div class="encourage hidden" id="encourageMsg"></div>
 
-  <!-- ECRAN 0 : intro + prénom du chien -->
+  <!-- ECRAN 0 : prénom du chien -->
   <div id="q-intro" class="screen active">
     <div class="intro-card">
-      <div class="intro-pill">Commencer le diagnostic</div>
+      <div class="intro-pill">Commencer le pré-bilan</div>
       <h2>Quel est le prénom de votre chien ?</h2>
-      <p>Pour que votre diagnostic soit vraiment personnalisé, dites-nous d'abord qui est notre patient du jour.</p>
+      <p>Pour que ce diagnostic soit vraiment personnalisé, commençons par lui — notre patient du jour.</p>
       <input class="inp" type="text" id="inp-dogname" placeholder="Ex : Luna, Max, Rocky…" autocomplete="off" maxlength="40">
       <button class="btn-start" onclick="startQuiz()">Démarrer le diagnostic →</button>
       <div class="hint-row">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#F4BD45" stroke-width="1.5"/><path d="M8 7v4M8 5h.01" stroke="#F4BD45" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span>7 questions · 2 minutes · Profil comportemental gratuit avec plan d'action</span>
+        <span>13 questions · 3 minutes · 6 profils comportementaux · Résultat immédiat</span>
       </div>
     </div>
   </div>
 
-  <!-- QUESTION 1 -->
+  <!-- Q1 : Race -->
   <div id="q0" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 1 · 7</div>
-      <div class="q-text">En promenade, comment <span class="dog-name-q">votre chien</span> réagit-il quand il croise un autre chien ?</div>
+      <div class="q-num">Question 1 · 13</div>
+      <div class="q-text">À quelle famille appartient <span class="dog-name-q">votre chien</span> ?</div>
       <div class="opts">
-        <button class="opt" data-q="0" data-v="r">Il aboie, tire en laisse et perd le contrôle</button>
-        <button class="opt" data-q="0" data-v="a">Il se fige, se colle à moi ou cherche à fuir</button>
-        <button class="opt" data-q="0" data-v="f">Il tire fortement pour aller voir, sans écouter mes rappels</button>
-        <button class="opt" data-q="0" data-v="n">Il regarde puis continue sa promenade calmement</button>
+        <button class="opt" data-q="0" data-v="travail">Chien de berger ou de travail — Malinois, Border Collie, Berger Allemand, Berger Australien…</button>
+        <button class="opt" data-q="0" data-v="retriever">Retriever ou chien de rapport — Golden, Labrador, Springer, Cocker…</button>
+        <button class="opt" data-q="0" data-v="terrier">Terrier ou chien tenace — Jack Russell, Bull Terrier, Staffie, Airedale…</button>
+        <button class="opt" data-q="0" data-v="molosse">Molossoïde ou chien de garde — Rottweiler, Boxer, Dogue, Cane Corso…</button>
+        <button class="opt" data-q="0" data-v="compagnie">Chien de compagnie ou petit format — Chihuahua, Carlin, Bichon, Shih Tzu…</button>
+        <button class="opt" data-q="0" data-v="levrier">Lévrier ou chien de course — Greyhound, Whippet, Lévrier italien…</button>
+        <button class="opt" data-q="0" data-v="croise">Croisé ou race inconnue</button>
       </div>
     </div>
     <div style="text-align:center"><button class="btn-next" id="next0" onclick="goNext(0)">Suivant →</button></div>
   </div>
 
-  <!-- QUESTION 2 -->
+  <!-- Q2 : Âge -->
   <div id="q1" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 2 · 7</div>
-      <div class="q-text">Quand vous rentrez à la maison après une absence, <span class="dog-name-q">votre chien</span>…</div>
+      <div class="q-num">Question 2 · 13</div>
+      <div class="q-text">Quel âge a <span class="dog-name-q">votre chien</span> ?</div>
       <div class="opts">
-        <button class="opt" data-q="1" data-v="r">Aboie ou grogne dès que j'arrive à la porte</button>
-        <button class="opt" data-q="1" data-v="a">A fait des dégâts ou reste anxieux, collé à moi</button>
-        <button class="opt" data-q="1" data-v="f">Me saute dessus sans pouvoir s'arrêter</button>
-        <button class="opt" data-q="1" data-v="n">Vient me saluer calmement puis reprend son activité</button>
+        <button class="opt" data-q="1" data-v="chiot">Moins de 6 mois</button>
+        <button class="opt" data-q="1" data-v="jeune">6 mois à 1 an</button>
+        <button class="opt" data-q="1" data-v="adulte-jeune">1 à 3 ans</button>
+        <button class="opt" data-q="1" data-v="adulte">3 à 7 ans</button>
+        <button class="opt" data-q="1" data-v="senior">Plus de 7 ans</button>
       </div>
     </div>
     <div style="text-align:center"><button class="btn-next" id="next1" onclick="goNext(1)">Suivant →</button></div>
   </div>
 
-  <!-- QUESTION 3 -->
+  <!-- Q3 : Castré -->
   <div id="q2" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 3 · 7</div>
-      <div class="q-text">En promenade, comment se passe la marche en laisse avec <span class="dog-name-q">votre chien</span> ?</div>
+      <div class="q-num">Question 3 · 13</div>
+      <div class="q-text"><span class="dog-name-q">Votre chien</span> est-il castré ou stérilisé ?</div>
       <div class="opts">
-        <button class="opt" data-q="2" data-v="r">Il réagit à tout ce qui bouge (vélos, enfants, bruits)</button>
-        <button class="opt" data-q="2" data-v="a">Il est nerveux, regarde partout, se colle ou refuse d'avancer</button>
-        <button class="opt" data-q="2" data-v="f">Il tire en permanence, je n'arrive pas à le contrôler</button>
-        <button class="opt" data-q="2" data-v="n">Il marche bien, à mon rythme sans trop tirer</button>
+        <button class="opt" data-q="2" data-v="oui">Oui</button>
+        <button class="opt" data-q="2" data-v="non">Non</button>
+        <button class="opt" data-q="2" data-v="nsp">Je ne sais pas</button>
       </div>
     </div>
     <div style="text-align:center"><button class="btn-next" id="next2" onclick="goNext(2)">Suivant →</button></div>
   </div>
 
-  <!-- QUESTION 4 -->
+  <!-- Q4 : Problème principal (texte libre) -->
   <div id="q3" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 4 · 7</div>
-      <div class="q-text">Comment <span class="dog-name-q">votre chien</span> réagit-il face aux inconnus (visiteurs, passants) ?</div>
-      <div class="opts">
-        <button class="opt" data-q="3" data-v="r">Il aboie, se positionne entre eux et moi, peut gronder</button>
-        <button class="opt" data-q="3" data-v="a">Il se cache, tremble ou refuse de les approcher</button>
-        <button class="opt" data-q="3" data-v="f">Il saute sur eux, les bouscule, ne tient pas en place</button>
-        <button class="opt" data-q="3" data-v="n">Il accueille les nouveaux venus calmement après un moment</button>
-      </div>
+      <div class="q-num">Question 4 · 13</div>
+      <div class="q-text">En quelques mots, quel est le comportement qui vous préoccupe le plus chez <span class="dog-name-q">votre chien</span> ?</div>
+      <textarea class="q-textarea" id="inp-probleme" placeholder="Ex : il aboie dès qu'il voit un autre chien en laisse, il détruit quand on le laisse seul, il ne tient pas en place…" maxlength="300"></textarea>
+      <div class="q-textarea-hint">Quelques mots suffisent. Soyez spontané·e.</div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next3" onclick="showEmailCapture()">Suivant →</button></div>
+    <div style="text-align:center"><button class="btn-next show" id="next3" onclick="goNextTexte(3)">Suivant →</button></div>
   </div>
 
-  <!-- EMAIL CAPTURE après Q4 -->
-  <div id="q-email" class="screen">
-    <div class="email-card">
-      <div class="email-ready">On garde votre résultat de côté</div>
-      <h2>Vous avez répondu à mi-chemin —<br>à qui envoyer le diagnostic ?</h2>
-      <p>Renseignez votre email maintenant : votre profil personnalisé vous sera envoyé dès la fin du quiz.</p>
-      <input class="inp" type="email" id="inp-email" placeholder="Votre adresse email" autocomplete="email">
-      <button class="btn-result" onclick="continueAfterEmail()">Continuer le diagnostic →</button>
-      <div class="what-you-get">
-        <ul>
-          <li><span class="check">✓</span>Votre profil comportemental complet</li>
-          <li><span class="check">✓</span>Les causes profondes identifiées</li>
-          <li><span class="check">✓</span>Un plan d'action adapté à votre chien</li>
-        </ul>
-      </div>
-      <p class="privacy">Pas de spam. Données confidentielles. Désabonnement en 1 clic.</p>
-    </div>
-  </div>
-
-  <!-- QUESTION 5 -->
+  <!-- Q5 : Où ça se passe -->
   <div id="q4" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 5 · 7</div>
-      <div class="q-text">Comment réagit <span class="dog-name-q">votre chien</span> quand vous lui demandez d'attendre ou de rester ?</div>
+      <div class="q-num">Question 5 · 13</div>
+      <div class="q-text">Dans quel contexte ces difficultés se manifestent-elles principalement ?</div>
       <div class="opts">
-        <button class="opt" data-q="4" data-v="r">Il obéit mais reste sur le qui-vive, prêt à réagir</button>
-        <button class="opt" data-q="4" data-v="a">Il est tellement stressé qu'il ne peut pas rester en place</button>
-        <button class="opt" data-q="4" data-v="f">Impossible — il part immédiatement dès qu'il voit quelque chose</button>
-        <button class="opt" data-q="4" data-v="n">Il attend sans trop de difficultés</button>
+        <button class="opt" data-q="4" data-v="laisse">En laisse, dehors — face à d'autres chiens, personnes, stimuli</button>
+        <button class="opt" data-q="4" data-v="seul">À la maison quand il est seul — aboiements, destructions, malaise</button>
+        <button class="opt" data-q="4" data-v="maison">À la maison en ma présence — agitation, règles, tensions</button>
+        <button class="opt" data-q="4" data-v="partout">Partout — les difficultés sont présentes dans plusieurs contextes</button>
       </div>
     </div>
     <div style="text-align:center"><button class="btn-next" id="next4" onclick="goNext(4)">Suivant →</button></div>
   </div>
 
-  <!-- QUESTION 6 -->
+  <!-- Q6 : Réaction exacte -->
   <div id="q5" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 6 · 7</div>
-      <div class="q-text">Le comportement qui vous pose le plus de problème au quotidien, c'est…</div>
+      <div class="q-num">Question 6 · 13</div>
+      <div class="q-text">Quand <span class="dog-name-q">votre chien</span> est confronté à ce qui le dérange, que fait-il ?</div>
       <div class="opts">
-        <button class="opt" data-q="5" data-v="r">Les aboiements et les réactions disproportionnées</button>
-        <button class="opt" data-q="5" data-v="a">L'anxiété, les destructions ou la dépendance extrême</button>
-        <button class="opt" data-q="5" data-v="f">L'hyperactivité, l'impulsivité et le manque d'écoute</button>
-        <button class="opt" data-q="5" data-v="n">Quelques ajustements mineurs seulement</button>
+        <button class="opt" data-q="5" data-v="attaque">Il aboie, tire, fonce, s'emballe — il est dans l'action vers ce qui l'énerve</button>
+        <button class="opt" data-q="5" data-v="fuite">Il tremble, se fige, cherche à fuir, se colle à moi ou refuse d'avancer</button>
+        <button class="opt" data-q="5" data-v="agitation">Il est dans tous les sens, ne tient pas en place, ne m'écoute plus du tout</button>
+        <button class="opt" data-q="5" data-v="tension">Il se raidit, fixe intensément, grogne sourdement — je sens la tension monter</button>
+        <button class="opt" data-q="5" data-v="mixte">Ça dépend des situations — plusieurs de ces réactions selon le contexte</button>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next5" onclick="goNext(5)">Dernière question →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next5" onclick="goNext(5)">Suivant →</button></div>
   </div>
 
-  <!-- QUESTION 7 -->
+  <!-- Q7 : Contact physique — CLEF SÉCURITÉ -->
   <div id="q6" class="screen">
     <div class="q-card">
-      <div class="q-num">Question 7 · 7 — La dernière !</div>
-      <div class="q-text">En une phrase, ce que vous souhaitez vraiment pour <span class="dog-name-q">votre chien</span>…</div>
+      <div class="q-num">Question 7 · 13</div>
+      <div class="q-text">Y a-t-il déjà eu un contact physique — claquement dans le vide, griffure ou morsure ?</div>
       <div class="opts">
-        <button class="opt" data-q="6" data-v="r">Pouvoir se promener sans appréhension et retrouver la sérénité</button>
-        <button class="opt" data-q="6" data-v="a">Que mon chien se sente en sécurité et arrête de stresser</button>
-        <button class="opt" data-q="6" data-v="f">Avoir un chien qui m'écoute vraiment et se calme</button>
-        <button class="opt" data-q="6" data-v="n">Quelques ajustements pour une relation encore meilleure</button>
+        <button class="opt" data-q="6" data-v="jamais" onclick="hideMorsureAlert()">Non, jamais — aucun contact physique</button>
+        <button class="opt" data-q="6" data-v="claquement" onclick="hideMorsureAlert()">Il a déjà claqué dans le vide sans toucher — avertissement non suivi d'effet</button>
+        <button class="opt" data-q="6" data-v="legere" onclick="showMorsureAlert('légère')">Oui, griffure ou morsure légère sans marque durable</button>
+        <button class="opt" data-q="6" data-v="franche" onclick="showMorsureAlert('franche')">Oui, morsure franche avec marque, hématome ou plaie</button>
+      </div>
+      <div class="alert-morsure" id="alertMorsure">
+        <div class="alert-morsure-title">⚠ Information importante</div>
+        <p>Une morsure nécessite une évaluation en face à face avant tout protocole à distance. Je vous recommande de consulter un·e éducateur·rice comportementaliste canin pour une évaluation du risque. Ce diagnostic reste pertinent pour comprendre le profil de votre chien.</p>
       </div>
     </div>
-    <div style="text-align:center"><button class="btn-next" id="next6" onclick="showLoading()">Voir mon diagnostic →</button></div>
+    <div style="text-align:center"><button class="btn-next" id="next6" onclick="showEmailCapture()">Suivant →</button></div>
+  </div>
+
+  <!-- EMAIL CAPTURE après Q7 -->
+  <div id="q-email" class="screen">
+    <div class="email-card">
+      <div class="email-ready">Votre profil se précise</div>
+      <h2>À mi-parcours —<br>où envoyer votre diagnostic ?</h2>
+      <p>Renseignez votre email : votre profil comportemental complet vous sera envoyé dès la fin.</p>
+      <input class="inp" type="email" id="inp-email" placeholder="Votre adresse email" autocomplete="email">
+      <button class="btn-result" onclick="continueAfterEmail()">Continuer le diagnostic →</button>
+      <div class="what-you-get">
+        <ul>
+          <li><span class="check">✓</span>Votre profil parmi 6 profils distincts</li>
+          <li><span class="check">✓</span>Les causes profondes identifiées</li>
+          <li><span class="check">✓</span>Un premier plan d'action concret</li>
+        </ul>
+      </div>
+      <p class="privacy">Pas de spam. Désabonnement en 1 clic.</p>
+    </div>
+  </div>
+
+  <!-- Q8 : Ancienneté -->
+  <div id="q7" class="screen">
+    <div class="q-card">
+      <div class="q-num">Question 8 · 13</div>
+      <div class="q-text">Depuis combien de temps ce comportement est-il présent ?</div>
+      <div class="opts">
+        <button class="opt" data-q="7" data-v="recent">C'est récent — moins de 3 mois, souvent apparu d'un coup</button>
+        <button class="opt" data-q="7" data-v="quelques-mois">Quelques mois — ça s'est installé progressivement</button>
+        <button class="opt" data-q="7" data-v="un-an">Plus d'un an — c'est ancré dans son quotidien</button>
+        <button class="opt" data-q="7" data-v="toujours">Depuis qu'on l'a — c'est comme ça de base</button>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="btn-next" id="next7" onclick="goNext(7)">Suivant →</button></div>
+  </div>
+
+  <!-- Q9 : Heures seul -->
+  <div id="q8" class="screen">
+    <div class="q-card">
+      <div class="q-num">Question 9 · 13</div>
+      <div class="q-text">En moyenne, combien d'heures par jour <span class="dog-name-q">votre chien</span> reste-t-il seul ?</div>
+      <div class="opts">
+        <button class="opt" data-q="8" data-v="jamais">Il n'est presque jamais seul</button>
+        <button class="opt" data-q="8" data-v="peu">1 à 3 heures</button>
+        <button class="opt" data-q="8" data-v="moyen">4 à 6 heures</button>
+        <button class="opt" data-q="8" data-v="beaucoup">Plus de 6 heures</button>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="btn-next" id="next8" onclick="goNext(8)">Suivant →</button></div>
+  </div>
+
+  <!-- Q10 : Capacité à se poser -->
+  <div id="q9" class="screen">
+    <div class="q-card">
+      <div class="q-num">Question 10 · 13</div>
+      <div class="q-text">Sans stimulation de votre part, <span class="dog-name-q">votre chien</span> peut-il se poser et rester calme spontanément ?</div>
+      <div class="opts">
+        <button class="opt" data-q="9" data-v="oui">Oui, il sait se reposer et s'occuper seul</button>
+        <button class="opt" data-q="9" data-v="parfois">Parfois — si on l'y invite ou si l'environnement est calme</button>
+        <button class="opt" data-q="9" data-v="rarement">Rarement — il cherche toujours quelque chose à faire ou à surveiller</button>
+        <button class="opt" data-q="9" data-v="jamais">Jamais — même épuisé, il ne décroche pas vraiment</button>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="btn-next" id="next9" onclick="goNext(9)">Suivant →</button></div>
+  </div>
+
+  <!-- Q11 : Motivation nourriture -->
+  <div id="q10" class="screen">
+    <div class="q-card">
+      <div class="q-num">Question 11 · 13</div>
+      <div class="q-text">Comment réagit <span class="dog-name-q">votre chien</span> face à la nourriture lors d'un exercice ou d'un apprentissage ?</div>
+      <div class="opts">
+        <button class="opt" data-q="10" data-v="tres-motiv">Très motivé — il ferait n'importe quoi pour une friandise</button>
+        <button class="opt" data-q="10" data-v="motiv-contexte">Motivé à la maison, mais il refuse ou se désintéresse dehors quand c'est chargé</button>
+        <button class="opt" data-q="10" data-v="peu-motiv">Peu intéressé — la nourriture ne l'accroche pas vraiment</button>
+        <button class="opt" data-q="10" data-v="jeu">Il préfère le jeu ou le contact à la nourriture</button>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="btn-next" id="next10" onclick="goNext(10)">Suivant →</button></div>
+  </div>
+
+  <!-- Q12 : Déjà essayé -->
+  <div id="q11" class="screen">
+    <div class="q-card">
+      <div class="q-num">Question 12 · 13</div>
+      <div class="q-text">Qu'avez-vous déjà tenté pour améliorer la situation ?</div>
+      <div class="opts">
+        <button class="opt" data-q="11" data-v="rien">Rien encore — je cherche par où commencer</button>
+        <button class="opt" data-q="11" data-v="internet">Des vidéos YouTube, des conseils sur les réseaux ou des forums</button>
+        <button class="opt" data-q="11" data-v="collectif">Un cours d'éducation collectif</button>
+        <button class="opt" data-q="11" data-v="individuel">Un éducateur ou comportementaliste en individuel</button>
+        <button class="opt" data-q="11" data-v="plusieurs">Plusieurs choses — rien n'a tenu dans la durée</button>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="btn-next" id="next11" onclick="goNext(11)">Suivant →</button></div>
+  </div>
+
+  <!-- Q13 : Ressenti -->
+  <div id="q12" class="screen">
+    <div class="q-card">
+      <div class="q-num">Question 13 · 13 — La dernière !</div>
+      <div class="q-text">En ce moment, comment vous sentez-vous par rapport à <span class="dog-name-q">votre chien</span> ?</div>
+      <div class="opts">
+        <button class="opt" data-q="12" data-v="epuise">Épuisé·e — certaines situations sont devenues de vraies corvées</button>
+        <button class="opt" data-q="12" data-v="inquiet">Inquiet·e pour lui ou pour les autres — j'ai peur que ça empire</button>
+        <button class="opt" data-q="12" data-v="coupable">Coupable — j'ai l'impression de mal faire ou de ne pas être à la hauteur</button>
+        <button class="opt" data-q="12" data-v="depasse">Dépassé·e — je ne sais plus comment réagir</button>
+        <button class="opt" data-q="12" data-v="confiant">Confiant·e mais en attente de méthode — je veux juste une vraie direction</button>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="btn-next" id="next12" onclick="showLoading()">Voir mon diagnostic →</button></div>
   </div>
 
   <!-- ECRAN DE CHARGEMENT -->
   <div id="q-loading" class="screen">
     <div class="loading-screen">
-      <div class="loading-title">Morgane B. analyse le profil de <span class="dog-name-q">votre chien</span>…</div>
+      <div class="loading-title">Analyse du profil de <span class="dog-name-q">votre chien</span>…</div>
       <p class="loading-sub">Chaque réponse compte. Votre diagnostic se construit sur mesure.</p>
       <div class="loading-steps" id="loadingSteps">
-        <div class="load-step" id="ls0">
-          <div class="load-step-icon">1</div>
-          <span>Analyse des déclencheurs comportementaux</span>
-        </div>
-        <div class="load-step" id="ls1">
-          <div class="load-step-icon">2</div>
-          <span>Identification du profil dominant</span>
-        </div>
-        <div class="load-step" id="ls2">
-          <div class="load-step-icon">3</div>
-          <span>Construction du plan d'action personnalisé</span>
-        </div>
+        <div class="load-step" id="ls0"><div class="load-step-icon">1</div><span>Analyse des déclencheurs et du contexte</span></div>
+        <div class="load-step" id="ls1"><div class="load-step-icon">2</div><span>Identification du profil dominant parmi 6</span></div>
+        <div class="load-step" id="ls2"><div class="load-step-icon">3</div><span>Construction du premier plan d'action</span></div>
       </div>
     </div>
   </div>
 
-</div><!-- /quiz-wrap -->
+</div>
 
 <script>
-var scores = {r:0, a:0, f:0};
 var answers = {};
 var dogName = '';
 var userEmail = '';
-var emailCaptured = false;
+var race = '';
+var age = '';
+var problemTexte = '';
 
-// Messages d'encouragement par question (index = question visible 0-based)
-var encourageMessages = [
-  '',
-  'Très bien ! On y est presque — continuez.',
-  'Vous êtes sur la bonne voie.',
-  'Votre diagnostic se précise…',
-  '',  // Email screen, pas de message
-  'Plus que 2 questions !',
-  'Avant-dernière question.',
-  'Dernière question — votre profil est presque prêt !',
-];
-
-// Met à jour les spans avec le prénom du chien
 function updateDogNames(){
   var n = dogName || 'votre chien';
-  document.querySelectorAll('.dog-name-q').forEach(function(el){
-    el.textContent = n;
-  });
+  document.querySelectorAll('.dog-name-q').forEach(function(el){ el.textContent = n; });
 }
 
 function startQuiz(){
   var val = document.getElementById('inp-dogname').value.trim();
   dogName = val || 'votre chien';
   updateDogNames();
-  sessionStorage.setItem('woufup_name', dogName);
+  try{ sessionStorage.setItem('woufup_name', dogName); }catch(e){}
   showScreen('q0');
   document.getElementById('progressWrap').style.display = '';
-  updateProgress(1, 7);
+  updateProgress(1, 13);
   showEncourage('');
 }
+document.getElementById('inp-dogname').addEventListener('keydown', function(e){ if(e.key==='Enter') startQuiz(); });
 
-// Clavier : Enter pour démarrer
-document.getElementById('inp-dogname').addEventListener('keydown', function(e){
-  if(e.key === 'Enter') startQuiz();
-});
-
-// Gestion des boutons de réponse
 document.querySelectorAll('.opt').forEach(function(btn){
   btn.addEventListener('click', function(){
     var q = this.dataset.q, v = this.dataset.v;
+    if(!q) return;
     answers[q] = v;
     document.querySelectorAll('[data-q="'+q+'"]').forEach(function(b){ b.classList.remove('selected'); });
     this.classList.add('selected');
@@ -364,136 +436,218 @@ document.querySelectorAll('.opt').forEach(function(btn){
   });
 });
 
-// Navigation entre questions
-// Structure: intro → q0 → q1 → q2 → q3 → q-email → q4 → q5 → q6 → loading
-// Les indices "i" correspondent aux data-q des boutons (0 à 6)
-// Q3 → email (géré par showEmailCapture via onclick)
-// Email → Q4 (géré par continueAfterEmail)
-// Q4,Q5 → goNext normal
-// Q6 → showLoading
+// Navigation séquentielle q0→q1→...→q6→email→q7→...→q12→loading
+// Q6 (index 6) → email via showEmailCapture
+// Email → Q7 via continueAfterEmail
+// Q12 → loading via showLoading
 
 function goNext(i){
+  if(i === 3) { goNextTexte(i); return; }
   if(!answers[i]) return;
-  var v = answers[i];
-  if(v !== 'n') scores[v] = (scores[v]||0)+1;
-  document.getElementById('q'+i).classList.remove('active');
-  document.getElementById('q'+(i+1)).classList.add('active');
-  // Progress: q0=step1, q1=step2, ... q4=step5, q5=step6
-  // Après email, q4 est step 5
-  updateProgress(i+2, 7);
-  showEncourage(encourageMessages[i+1] || '');
-  window.scrollTo({top:document.querySelector('.quiz-wrap').offsetTop - 80, behavior:'smooth'});
+  // Stocker race et age
+  if(i === 0) race = answers[0];
+  if(i === 1) age = answers[1];
+  var nextId = 'q'+(i+1);
+  showScreen(nextId);
+  updateProgress(i+2, 13);
+  var msgs = ['','Très bien ! On continue.','','','Votre profil se précise…','','','À mi-parcours !','','Plus que 3 questions !','Avant-dernière !','Dernière question — votre profil est presque prêt !'];
+  showEncourage(msgs[i] || '');
+  scrollTop();
 }
 
-// Après Q4 (index 3) → capture email
+function goNextTexte(i){
+  problemTexte = document.getElementById('inp-probleme').value.trim();
+  try{ sessionStorage.setItem('woufup_problem', problemTexte); }catch(e){}
+  showScreen('q4');
+  updateProgress(5, 13);
+  showEncourage('');
+  scrollTop();
+}
+
 function showEmailCapture(){
-  if(!answers[3]) return;
-  var v = answers[3];
-  if(v !== 'n') scores[v] = (scores[v]||0)+1;
+  if(!answers[6]) return;
   showScreen('q-email');
-  document.getElementById('progressWrap').style.display = '';
-  updateProgress(4, 7);
-  showEncourage('À mi-parcours ! Votre diagnostic se précise…');
-  window.scrollTo({top:0, behavior:'smooth'});
+  updateProgress(7, 13);
+  showEncourage('À mi-parcours ! Votre profil se précise…');
+  scrollTop();
 }
 
-// Validation email et suite vers Q5 (index 4)
 function continueAfterEmail(){
   var email = document.getElementById('inp-email').value.trim();
   if(email && email.includes('@')){
     userEmail = email;
-    emailCaptured = true;
     try{ sessionStorage.setItem('woufup_email', email); }catch(e){}
     sendLead(dogName, email);
   }
-  // Continue même sans email valide
-  showScreen('q4');
-  updateProgress(5, 7);
+  showScreen('q7');
+  updateProgress(8, 13);
   showEncourage('Continuez, vous y êtes presque !');
-  window.scrollTo({top:document.querySelector('.quiz-wrap').offsetTop - 80, behavior:'smooth'});
+  scrollTop();
 }
 
-// Affichage résultat avec animation
+function showMorsureAlert(type){
+  document.getElementById('alertMorsure').style.display = 'block';
+}
+function hideMorsureAlert(){
+  document.getElementById('alertMorsure').style.display = 'none';
+}
+
 function showLoading(){
-  if(!answers[6]) return;
-  var v = answers[6];
-  if(v !== 'n') scores[v] = (scores[v]||0)+1;
+  if(!answers[12]) return;
 
-  // Calculer le profil
-  var profile = 'reactif';
-  if(scores.a >= scores.r && scores.a >= scores.f) profile = 'anxieux';
-  else if(scores.f >= scores.r && scores.f >= scores.a) profile = 'frustre';
+  // ---- ALGORITHME DE SCORING ----
+  // Dimensions : réactif / anxieux / frustré / tension-silencieuse
+  var r=0, a=0, f=0, t=0;
 
+  // Q5 : contexte
+  var ctx = answers[4];
+  if(ctx==='laisse') r+=2;
+  else if(ctx==='seul') a+=3;
+  else if(ctx==='maison') f+=1;
+  else if(ctx==='partout'){r+=1;a+=1;f+=1;}
+
+  // Q6 : réaction exacte — discriminant principal
+  var reaction = answers[5];
+  if(reaction==='attaque') r+=3;
+  else if(reaction==='fuite') a+=3;
+  else if(reaction==='agitation') f+=3;
+  else if(reaction==='tension') t+=4;
+  else if(reaction==='mixte'){r+=1;a+=1;f+=1;}
+
+  // Q7 : contact physique
+  var contact = answers[6];
+  if(contact==='franche') t+=3;
+  else if(contact==='legere') t+=1;
+  else if(contact==='claquement') r+=1;
+
+  // Q9 : seul combien d'heures
+  var seul = answers[8];
+  if(seul==='beaucoup') a+=2;
+  else if(seul==='moyen') a+=1;
+
+  // Q10 : capacité à se poser
+  var poser = answers[9];
+  if(poser==='jamais') f+=3;
+  else if(poser==='rarement') f+=2;
+  else if(poser==='parfois') f+=1;
+
+  // Q11 : motivation nourriture
+  var motiv = answers[10];
+  if(motiv==='motiv-contexte') a+=1; // Refuse la nourriture sous stress = signal anxiété
+  else if(motiv==='peu-motiv' && reaction==='tension') t+=1;
+
+  // Q2 : âge — signal senior
+  var isSenior = (age === 'senior');
+  // Q7 ancienneté
+  var anciennete = answers[7];
+  var isSoudain = (anciennete === 'recent');
+
+  // ---- DÉTERMINATION DU PROFIL ----
+  var profile;
+
+  // Cas prioritaires
+  if(isSenior && isSoudain){
+    profile = 'senior'; // Redirection vétérinaire prioritaire
+  } else if(t >= 4){
+    profile = 'tension-silencieuse'; // Profil inhibé/tension — priorité sécurité
+  } else {
+    // Profil dominant parmi r/a/f
+    var maxScore = Math.max(r, a, f);
+
+    if(r >= a && r >= f){
+      // Réactif — mais est-ce peur ou réactivité pure ?
+      if(a >= 2){
+        profile = 'reactif-anxieux'; // Réactif avec fond anxieux
+      } else {
+        profile = 'reactif-pur';
+      }
+    } else if(a >= r && a >= f){
+      var seulVal = answers[8];
+      if(seulVal==='beaucoup' || seulVal==='moyen'){
+        profile = 'anxieux-separation'; // Anxiety + seul beaucoup = séparation
+      } else {
+        profile = 'anxieux-generalise';
+      }
+    } else {
+      var poserVal = answers[9];
+      if(poserVal==='jamais' || poserVal==='rarement'){
+        profile = 'frustre-stimulation'; // Ne se pose jamais = manque dépense cognitive
+      } else {
+        profile = 'frustre-impulsif'; // Se pose parfois mais impulsif
+      }
+    }
+  }
+
+  // Stocker tout en sessionStorage
   try{
-    sessionStorage.setItem('woufup_scores', JSON.stringify(scores));
     sessionStorage.setItem('woufup_profile', profile);
+    sessionStorage.setItem('woufup_race', race);
+    sessionStorage.setItem('woufup_age', age);
+    sessionStorage.setItem('woufup_contact', answers[6]||'');
+    sessionStorage.setItem('woufup_seul', answers[8]||'');
+    sessionStorage.setItem('woufup_anciennete', answers[7]||'');
+    sessionStorage.setItem('woufup_ressenti', answers[12]||'');
   }catch(e){}
 
-  // Afficher l'écran de chargement
   showScreen('q-loading');
-  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('progressWrap').style.display='none';
   document.getElementById('encourageMsg').classList.add('hidden');
-  window.scrollTo({top:0, behavior:'smooth'});
+  scrollTop();
 
-  // Animer les étapes une par une
-  var steps = ['ls0','ls1','ls2'];
-  var delays = [800, 1800, 2800];
-  steps.forEach(function(id, idx){
+  // Animation
+  var steps=['ls0','ls1','ls2'];
+  var delays=[900,2000,3100];
+  steps.forEach(function(id,idx){
     setTimeout(function(){
-      document.getElementById(id).classList.add('done');
-      document.getElementById(id).querySelector('.load-step-icon').textContent = '✓';
-    }, delays[idx]);
+      var el=document.getElementById(id);
+      el.classList.add('done');
+      el.querySelector('.load-step-icon').textContent='✓';
+    },delays[idx]);
   });
 
-  // Rediriger vers la fiche
+  // Redirection
   setTimeout(function(){
-    window.location.href = '/fiche-'+profile+'.html';
-  }, 4000);
+    // Mapper profils vers fichiers HTML
+    var map = {
+      'reactif-pur':'fiche-reactif-pur',
+      'reactif-anxieux':'fiche-reactif-anxieux',
+      'anxieux-separation':'fiche-anxieux-separation',
+      'anxieux-generalise':'fiche-anxieux-generalise',
+      'frustre-stimulation':'fiche-frustre-stimulation',
+      'frustre-impulsif':'fiche-frustre-impulsif',
+      'tension-silencieuse':'fiche-tension-silencieuse',
+      'senior':'fiche-senior'
+    };
+    var file = map[profile] || 'fiche-reactif-pur';
+    window.location.href = '/'+file+'.html';
+  },4200);
 }
 
-// Utilitaire : afficher un écran
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
-  var el = document.getElementById(id);
+  var el=document.getElementById(id);
   if(el) el.classList.add('active');
 }
-
-// Barre de progression
-function updateProgress(step, total){
-  var pct = Math.round((step/total)*100);
-  document.getElementById('progressFill').style.width = pct+'%';
-  document.getElementById('progressPct').textContent = pct+'%';
+function updateProgress(step,total){
+  var pct=Math.round((step/total)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressPct').textContent=pct+'%';
 }
-
-// Message d'encouragement
 function showEncourage(msg){
-  var el = document.getElementById('encourageMsg');
-  if(msg){
-    el.textContent = msg;
-    el.classList.remove('hidden');
-  } else {
-    el.classList.add('hidden');
-  }
+  var el=document.getElementById('encourageMsg');
+  if(msg){el.textContent=msg;el.classList.remove('hidden');}
+  else{el.classList.add('hidden');}
 }
-
-// Envoi lead Make (webhook Brevo)
-function sendLead(name, email){
-  var webhookUrl = 'https://hook.eu1.make.com/37fpobvkcal3zijy7v7009094ekwitih';
-  if(!webhookUrl || webhookUrl === 'MAKE_WEBHOOK_URL') return;
+function scrollTop(){
+  window.scrollTo({top:document.querySelector('.quiz-wrap').offsetTop-80,behavior:'smooth'});
+}
+function sendLead(name,email){
+  var url='https://hook.eu1.make.com/37fpobvkcal3zijy7v7009094ekwitih';
   try{
-    fetch(webhookUrl, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        source: 'woufup-quiz',
-        timestamp: new Date().toISOString()
-      })
-    }).catch(function(){});
+    fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:name,email:email,source:'woufup-quiz',timestamp:new Date().toISOString()})}).catch(function(){});
   }catch(e){}
 }
 </script>
-
 </body>
 </html>
