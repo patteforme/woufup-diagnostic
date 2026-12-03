@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoufUp – Profil Frustré par Manque de Stimulation</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#00284F;--sky:#7FC4F7;--gold:#F4BD45;--orange:#FF6C22;--cream:#F4F2ED;--white:#FFFFFF;--text-soft:rgba(0,40,79,.55);--border:rgba(0,40,79,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased}
+nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;height:60px;display:flex;align-items:center}
+.nav-inner{max-width:720px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-tagline{font-size:.68rem;font-weight:800;color:var(--text-soft);letter-spacing:.07em;text-transform:uppercase}
+.hero-result{background:var(--navy);padding:52px 24px 44px;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,108,34,.12);border:1px solid rgba(255,108,34,.25);border-radius:50px;padding:5px 16px;font-size:.7rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
+.hero-result h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.65rem,5vw,2.4rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:10px}
+.hero-result h1 em{color:var(--gold);font-style:italic}
+.profile-name-pill{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:var(--white);border-radius:50px;padding:10px 24px;font-size:.9rem;font-weight:900;margin-bottom:28px}
+.hero-sub{font-size:.9rem;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 20px;line-height:1.6}
+.author-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:8px 18px;font-size:.75rem;font-weight:700;color:rgba(255,255,255,.75)}
+.author-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:.6rem;font-weight:900;flex-shrink:0}
+.content-wrap{max-width:640px;margin:0 auto;padding:0 20px 100px}
+.dog-banner{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin:28px 0;display:flex;align-items:center;gap:16px;box-shadow:0 2px 16px rgba(0,40,79,.06)}
+.dog-paw{width:44px;height:44px;border-radius:50%;background:rgba(255,108,34,.08);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.dog-banner-text p{font-size:.8rem;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.dog-banner-text strong{font-size:1.05rem;font-weight:900;color:var(--navy)}
+.section{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-bottom:16px;box-shadow:0 2px 16px rgba(0,40,79,.05)}
+.section-eyebrow{font-size:.65rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.section h2{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;font-weight:900;color:var(--navy);margin-bottom:14px;line-height:1.3}
+.section p{font-size:.88rem;color:rgba(0,40,79,.75);line-height:1.7;margin-bottom:10px}
+.section p:last-child{margin-bottom:0}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.diag-item{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.diag-label{font-size:.62rem;font-weight:900;color:var(--text-soft);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.diag-value{font-size:.88rem;font-weight:800;color:var(--navy);line-height:1.3}
+.cause-list,.plan-list,.error-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.cause-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--cream);border-radius:12px;border:1px solid var(--border)}
+.cause-num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--white);font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.cause-text{font-size:.85rem;font-weight:700;color:var(--navy);line-height:1.5}
+.cause-text em{font-style:normal;color:var(--orange);font-weight:900}
+.plan-step{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--cream);border-radius:12px;border:1.5px solid transparent;transition:border-color .2s}
+.plan-step:hover{border-color:var(--gold)}
+.step-icon{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-content strong{display:block;font-size:.88rem;font-weight:900;color:var(--navy);margin-bottom:4px;line-height:1.3}
+.step-content span{font-size:.8rem;font-weight:600;color:var(--text-soft);line-height:1.5}
+.error-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#fff9f5;border:1px solid rgba(255,108,34,.18);border-radius:10px}
+.error-x{font-size:.85rem;font-weight:900;color:var(--orange);flex-shrink:0;line-height:1.6}
+.error-text{font-size:.82rem;font-weight:700;color:var(--navy);line-height:1.5}
+.ressenti-box{background:linear-gradient(135deg,rgba(0,40,79,.03),rgba(255,108,34,.05));border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:4px}
+.ressenti-box p{font-size:.88rem;font-weight:700;color:var(--navy);line-height:1.65;font-style:italic}
+.cta-section{background:var(--navy);border-radius:24px;padding:36px 28px;text-align:center;margin-top:12px}
+.cta-eyebrow{font-size:.68rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.cta-section h2{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:900;color:var(--white);margin-bottom:12px;line-height:1.3}
+.cta-section p{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:24px;line-height:1.6}
+.cta-features{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;text-align:left}
+.cta-feat{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;color:rgba(255,255,255,.8)}
+.cta-check{width:20px;height:20px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--navy);font-weight:900;flex-shrink:0}
+.btn-cta{background:var(--orange);color:var(--white);border:none;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;width:100%;text-decoration:none;display:block;transition:all .2s;box-shadow:0 4px 24px rgba(255,108,34,.35)}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,108,34,.5)}
+.cta-reassure{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:12px;font-weight:700}
+@media(max-width:480px){.content-wrap{padding:0 14px 80px}.diag-grid{grid-template-columns:1fr}.section,.cta-section{padding:22px 18px}}
+</style>
+</head>
+<body>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none"><img src="/logo.png" alt="WoufUp" style="height:38px;width:auto"></a>
+    <span class="nav-tagline">Diagnostic comportemental · Résultats</span>
+  </div>
+</nav>
+<div class="hero-result">
+  <div class="hero-eyebrow">Profil identifié</div>
+  <h1>Votre chien est<br><em>Frustré par manque de stimulation</em></h1>
+  <div class="profile-name-pill">⚡ Profil Hyperactif-Frustré</div>
+  <p class="hero-sub">Un chien dont le moteur tourne à plein régime sans sortie valable. Ce n'est pas un chien difficile — c'est un chien conçu pour travailler qui vit sans travail.</p>
+  <div class="author-badge">
+    <div class="author-avatar">M</div>
+    <span>Analyse par Morgane B. · Éducatrice comportementaliste canine</span>
+  </div>
+</div>
+<div class="content-wrap">
+  <div class="dog-banner">
+    <div class="dog-paw">⚡</div>
+    <div class="dog-banner-text">
+      <p>Diagnostic établi pour</p>
+      <strong id="dogNameDisplay">votre chien</strong>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce que j'observe</div>
+    <h2>Le portrait d'un chien conçu pour faire — et qui ne fait rien</h2>
+    <p>Ce chien ne se pose jamais vraiment. Même après une longue balade, il est à nouveau sur les starting-blocks. Il cherche en permanence quelque chose à faire, à mordiller, à poursuivre, à surveiller. Il s'emballe pour tout, perd l'écoute facilement, tire en laisse non par peur mais par excitation pure.</p>
+    <p>Ce profil se retrouve typiquement dans les races de travail, de berger, de terrier — des chiens sélectionnés depuis des siècles pour maintenir un niveau d'activation élevé, travailler des heures de suite, ne jamais abandonner. Mis dans un appartement avec deux balades par jour, leur frustration trouve une sortie là où elle peut : destructions, aboiements, agitation, sauts intempestifs.</p>
+    <div class="diag-grid">
+      <div class="diag-item"><div class="diag-label">Profil dominant</div><div class="diag-value">Hyperstimulation chronique — le moteur est toujours allumé</div></div>
+      <div class="diag-item"><div class="diag-label">Comportements clés</div><div class="diag-value">Agitation, sauts, ne tient pas en place, perd l'écoute rapidement</div></div>
+      <div class="diag-item"><div class="diag-label">Facteur aggravant</div><div class="diag-value">Dépense physique seule sans stimulation cognitive — amplifie l'excitation</div></div>
+      <div class="diag-item"><div class="diag-label">Entre les crises</div><div class="diag-value">Peut se poser brièvement, mais jamais profondément — toujours en veille</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce qui se passe vraiment</div>
+    <h2>Les causes profondes que j'identifie</h2>
+    <div class="cause-list">
+      <div class="cause-item"><div class="cause-num">1</div><div class="cause-text"><em>Un besoin cognitif non couvert</em> — les chiens frustrés par manque de stimulation n'ont pas un problème d'énergie physique, ils ont un problème d'emploi mental. Chercher, résoudre, travailler — c'est ce qui les calme vraiment, pas courir.</div></div>
+      <div class="cause-item"><div class="cause-num">2</div><div class="cause-text"><em>Un renforcement involontaire de l'excitation</em> — souvent, ces chiens ont appris que l'agitation fonctionne : vous jouez avec eux quand ils insistent, vous leur donnez la laisse quand ils tournent en rond, vous interagissez quand ils aboient. L'excitation devient le comportement qui « marche ».</div></div>
+      <div class="cause-item"><div class="cause-num">3</div><div class="cause-text"><em>Un décalage entre les besoins et le mode de vie</em> — un Malinois en appartement, un Border Collie sans travail, un Jack Russell sans fouilles. Ces chiens ne sont pas « fous » : ils sont inadaptés à un contexte qui ne correspond pas à leur conception biologique.</div></div>
+      <div class="cause-item"><div class="cause-num">4</div><div class="cause-text"><em>L'absence d'apprentissage de la décompression</em> — ces chiens n'ont jamais appris à se poser. Pas parce qu'ils ne peuvent pas — parce que personne ne leur a enseigné. Le calme s'apprend, comme tout autre comportement.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Par où commencer</div>
+    <h2>Votre premier plan d'action concret</h2>
+    <div class="plan-list">
+      <div class="plan-step"><div class="step-icon">1</div><div class="step-content"><strong>Remplacer la dépense physique par la dépense cognitive</strong><span>Une session de 15 minutes de nose work (renifler et trouver) épuise plus un Malinois qu'une heure de ball-throwing. Introduisez le travail de flair, les puzzles alimentaires, les jeux de recherche. Ces activités sollicitent le cerveau et activent naturellement le système parasympathique.</span></div></div>
+      <div class="plan-step"><div class="step-icon">2</div><div class="step-content"><strong>Enseigner le calme comme comportement actif</strong><span>Ne renforcez pas l'agitation. Renforcez la pause. Dès que votre chien se pose spontanément, marquez le comportement (« bien ») et récompensez calmement. Le calme doit devenir aussi rémunérateur que l'excitation. C'est un apprentissage, pas une attente.</span></div></div>
+      <div class="plan-step"><div class="step-icon">3</div><div class="step-content"><strong>Introduire la frustration progressivement — pas l'éviter</strong><span>Ces chiens doivent apprendre à tolérer l'attente, la pause, le « pas maintenant ». Commencez par des exercices simples d'autocontrôle : assis avant que la balle parte, attendre que la gamelle soit posée avant de manger. L'autocontrôle est un muscle — ça se développe.</span></div></div>
+      <div class="plan-step"><div class="step-icon">4</div><div class="step-content"><strong>Explorer une activité canine adaptée à votre chien</strong><span>Agility, tracking, obéissance rythmée, pistage, mondioring — les sports canins ne sont pas réservés aux compétiteurs. Ils donnent à ces chiens un cadre, un objectif, une relation de travail avec vous. Cherchez un club ou un professionnel près de chez vous.</span></div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce qui n'aide pas</div>
+    <h2>Les erreurs à éviter absolument</h2>
+    <div class="error-list">
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Faire courir pour épuiser — le ball-throwing intensif, les courses en vélo à haute intensité créent de l'endurance, pas du calme. Ces chiens deviennent des sportifs de haut niveau qui ont besoin de plus en plus pour le même effet.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Interagir quand il est en état d'excitation — vous renforcez l'état lui-même. Attendez systématiquement qu'il se calme avant de lui donner attention, jeu, nourriture. Pas de punition — juste pas de récompense pour l'agitation.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">Croire que c'est un problème d'obéissance — il connaît probablement ses ordres. Le problème est qu'en état d'excitation élevée, le cortex préfrontal (la partie réflexive du cerveau) est hors ligne. L'obéissance seule ne suffit pas.</div></div>
+      <div class="error-item"><div class="error-x">✗</div><div class="error-text">S'adapter à toutes ses demandes — un chien qui vous dicte son rythme renforce sa propre frustration. Établissez des rituels clairs : jeu à des moments déterminés, repos à des moments déterminés. La prévisibilité structure l'excitation.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-eyebrow">Ce que je veux vous dire</div>
+    <h2>Un mot sur ce que vous vivez</h2>
+    <div class="ressenti-box">
+      <p>Vous êtes peut-être épuisé·e de ne jamais avoir de répit, de sentir que rien ne suffit, que votre chien est « trop » pour vous. Je veux vous dire que ce n'est pas un problème de vous — c'est un problème de correspondance entre les besoins de votre chien et ce que votre quotidien lui offre. Et ça, ça se rééquilibre. Pas en faisant plus de la même chose — en faisant autrement.</p>
+    </div>
+  </div>
+  <div class="cta-section">
+    <div class="cta-eyebrow">Passer à l'étape suivante</div>
+    <h2>Protocole personnalisé<br>Hyperactif-Frustré</h2>
+    <p>Un chien hyperactif-frustré a besoin d'un plan précis : quelles activités, à quelle fréquence, comment enseigner le calme. Le diagnostic complet vous donne cette feuille de route.</p>
+    <div class="cta-features">
+      <div class="cta-feat"><div class="cta-check">✓</div>Évaluation du besoin de stimulation cognitive vs physique</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Programme d'enrichissement hebdomadaire adapté</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Protocole d'enseignement du calme étape par étape</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Sélection d'activités canines adaptées à votre chien</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Suivi par Morgane B. · Éducatrice comportementaliste</div>
+    </div>
+    <a href="https://tally.so/r/XxQJaY" class="btn-cta">Démarrer le diagnostic complet →</a>
+    <p class="cta-reassure">Accès immédiat · PDF téléchargeable · Approche 100% bienveillante</p>
+  </div>
+</div>
+<script>
+(function(){var name='';try{name=sessionStorage.getItem('woufup_name')||'';}catch(e){}if(name&&name!=='votre chien'){document.getElementById('dogNameDisplay').textContent=name;}})();
+</script>
+</body>
+</html>
