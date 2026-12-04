@@ -157,7 +157,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 <div class="hero">
   <div class="hero-eyebrow">Pré-bilan comportemental · 100% gratuit</div>
   <h1>Votre chien vous envoie des signaux.<br><em>Apprenez à les lire.</em></h1>
-  <p class="hero-sub">13 questions. Un profil comportemental précis parmi 6 profils distincts.<br>Conçu par une éducatrice comportementaliste avec 5 ans de terrain.</p>
+  <p class="hero-sub">13 questions. Un profil comportemental précis parmi 8 profils distincts.<br>Conçu par une éducatrice comportementaliste avec 5 ans de terrain.</p>
   <div class="author-badge">
     <div class="author-avatar">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C6.07 1.5 4.5 3.07 4.5 5s1.57 3.5 3.5 3.5S11.5 6.93 11.5 5 9.93 1.5 8 1.5zm0 8.5C5.33 10 2 11.34 2 13v1h12v-1c0-1.66-3.33-3-6-3z" fill="currentColor"/></svg>
@@ -166,7 +166,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
   </div>
   <div class="trust-row">
     <span class="trust-item"><span class="trust-dot"></span>Résultat immédiat</span>
-    <span class="trust-item"><span class="trust-dot"></span>6 profils distincts</span>
+    <span class="trust-item"><span class="trust-dot"></span>8 profils distincts</span>
     <span class="trust-item"><span class="trust-dot"></span>Approche éthique &amp; bienveillante</span>
   </div>
 </div>
@@ -192,7 +192,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <button class="btn-start" onclick="startQuiz()">Démarrer le diagnostic →</button>
       <div class="hint-row">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#F4BD45" stroke-width="1.5"/><path d="M8 7v4M8 5h.01" stroke="#F4BD45" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span>13 questions · 3 minutes · 6 profils comportementaux · Résultat immédiat</span>
+        <span>13 questions · 3 minutes · 8 profils comportementaux · Résultat immédiat</span>
       </div>
     </div>
   </div>
@@ -222,7 +222,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <div class="q-text">Quel âge a <span class="dog-name-q">votre chien</span> ?</div>
       <div class="opts">
         <button class="opt" data-q="1" data-v="chiot">Moins de 6 mois</button>
-        <button class="opt" data-q="1" data-v="jeune">6 mois à 1 an</button>
+        <button class="opt" data-q="1" data-v="j%une">6 mois à 1 an</button>
         <button class="opt" data-q="1" data-v="adulte-jeune">1 à 3 ans</button>
         <button class="opt" data-q="1" data-v="adulte">3 à 7 ans</button>
         <button class="opt" data-q="1" data-v="senior">Plus de 7 ans</button>
@@ -316,7 +316,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <button class="btn-result" onclick="continueAfterEmail()">Continuer le diagnostic →</button>
       <div class="what-you-get">
         <ul>
-          <li><span class="check">✓</span>Votre profil parmi 6 profils distincts</li>
+          <li><span class="check">✓</span>Votre profil parmi 8 profils distincts</li>
           <li><span class="check">✓</span>Les causes profondes identifiées</li>
           <li><span class="check">✓</span>Un premier plan d'action concret</li>
         </ul>
@@ -356,8 +356,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       </div>
 
       <div class="timer-band">
-        <span>⏱ Offre de lancement valable encore</span>
-        <span class="timer-countdown" id="timerDisplay">15:00</span>
+        <span>⏱ Offre de lancement — tarif découverte à 37€</span>
       </div>
 
       <div class="offre-plans">
@@ -367,8 +366,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
           <div class="plan-badge">Recommandé</div>
           <div class="plan-name">Bilan Complet</div>
           <div class="plan-price-row">
-            <span class="plan-price" id="prix-complet">47€</span>
-            <span class="plan-price-normal" id="prix-complet-normal">57€</span>
+            <span class="plan-price" id="prix-complet">37€</span>
           </div>
           <ul class="plan-features">
             <li>Analyse comportementale complète personnalisée</li>
@@ -378,22 +376,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
             <li>Erreurs fréquentes à éviter</li>
             <li>Mot personnel de Morgane</li>
           </ul>
-          <button class="btn-plan btn-plan-complet" id="btn-complet" onclick="goToStripe('complet')">Obtenir mon bilan complet →</button>
-        </div>
-
-        <!-- ESSENTIEL -->
-        <div class="plan-box">
-          <div class="plan-name">Bilan Essentiel</div>
-          <div class="plan-price-row">
-            <span class="plan-price" id="prix-essentiel">27€</span>
-            <span class="plan-price-normal" id="prix-essentiel-normal">37€</span>
-          </div>
-          <ul class="plan-features">
-            <li>Analyse comportementale complète personnalisée</li>
-            <li>Causes profondes identifiées selon le profil</li>
-            <li>Conseils clés et premiers exercices</li>
-          </ul>
-          <button class="btn-plan btn-plan-essentiel" id="btn-essentiel" onclick="goToStripe('essentiel')">Choisir l'Essentiel →</button>
+          <button class="btn-plan btn-plan-complet" id="btn-complet" onclick="goToStripe('bilan')">Obtenir mon bilan WoufUp →</button>
         </div>
 
       </div>
@@ -518,7 +501,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <p class="loading-sub">Chaque réponse compte. Votre diagnostic se construit sur mesure.</p>
       <div class="loading-steps" id="loadingSteps">
         <div class="load-step" id="ls0"><div class="load-step-icon">1</div><span>Analyse des déclencheurs et du contexte</span></div>
-        <div class="load-step" id="ls1"><div class="load-step-icon">2</div><span>Identification du profil dominant parmi 6</span></div>
+        <div class="load-step" id="ls1"><div class="load-step-icon">2</div><span>Identification du profil dominant parmi 8</span></div>
         <div class="load-step" id="ls2"><div class="load-step-icon">3</div><span>Construction du premier plan d'action</span></div>
       </div>
     </div>
@@ -611,15 +594,10 @@ function continueAfterEmail(){
 
 // Liens Stripe
 var STRIPE = {
-  essentiel_reduit:  'https://buy.stripe.com/28EeVdfy94Dp2fr1mIdIA03',
-  essentiel_normal:  'https://buy.stripe.com/dRm14n5Xz5Ht6vH1mIdIA01',
-  complet_reduit:    'https://buy.stripe.com/28EbJ1adPc5R4nz5CYdIA02',
-  complet_normal:    'https://buy.stripe.com/fZu5kD2Ln2vh1bnghCdIA00'
+  bilan: 'https://buy.stripe.com/fZu5kD2Ln2vh1bnghCdIA00'
 };
 
-var timerInterval = null;
-var timerExpired = false;
-var TIMER_SECONDS = 15 * 60; // 15 minutes
+var timerInterval = null; var timerExpired = false;
 
 // Détection retour post-paiement Stripe
 (function checkStripeReturn(){
@@ -638,7 +616,7 @@ var TIMER_SECONDS = 15 * 60; // 15 minutes
 
 // Profils à afficher dans la page offre
 var OFFRE_PROFILS = {
-  'reactif-pur':          { name: 'Chien Réactif Pur', desc: 'Votre chien réagit fort mais vite — c\'est une question de seuil d\'activation et de gestion de l\'émotion.' },
+  'reactif-pur':          { name: 'Chien Réactif Pur', desc: 'Votre chien réagit fort mais vite — c\'est une question de seuil d\"activation et de gestion de l\'émotion.' },
   'reactif-anxieux':      { name: 'Chien Réactif-Anxieux', desc: 'Sa réactivité vient de la peur. Il attaque parce qu\'il ne sait pas fuir. C\'est la peur habillée en colère.' },
   'anxieux-separation':   { name: 'Chien Anxieux de Séparation', desc: 'Ce n\'est pas de la vengeance — c\'est de la détresse. Il souffre réellement quand vous n\'êtes pas là.' },
   'anxieux-generalise':   { name: 'Chien Anxieux Généralisé', desc: 'Hypervigilant en permanence. Son niveau de cortisol de base est trop élevé — tout est une menace.' },
@@ -674,46 +652,12 @@ function showOffrePage(){
   scrollTop();
 }
 
-function startTimer(){
-  var secondsLeft = TIMER_SECONDS;
-  updateTimerDisplay(secondsLeft);
-  timerInterval = setInterval(function(){
-    secondsLeft--;
-    updateTimerDisplay(secondsLeft);
-    if(secondsLeft <= 0){
-      clearInterval(timerInterval);
-      timerExpired = true;
-      expireTimer();
-    }
-  }, 1000);
-}
-
-
-function updateTimerDisplay(s){
-  var m = Math.floor(s/60);
-  var sec = s % 60;
-  document.getElementById('timerDisplay').textContent = (m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
-}
-
-function expireTimer(){
-  // Mettre à jour les prix affichés
-  document.getElementById('prix-essentiel').textContent = '37€';
-  document.getElementById('prix-essentiel-normal').textContent = '';
-  document.getElementById('prix-complet').textContent = '57€';
-  document.getElementById('prix-complet-normal').textContent = '';
-  // Changer le bandeau timer
-  var band = document.querySelector('.timer-band');
-  band.style.background = 'linear-gradient(90deg,#555,#777)';
-  document.getElementById('timerDisplay').textContent = 'Expirée';
-  band.querySelector('span').textContent = '⏱ Offre expirée — prix normaux';
-}
+function startTimer(){ /* disabled — single price */ }
+function updateTimerDisplay(s){}
+function expireTimer(){}
 
 function goToStripe(plan){
-  if(timerExpired){
-    window.location.href = plan==='complet' ? STRIPE.complet_normal : STRIPE.essentiel_normal;
-  } else {
-    window.location.href = plan==='complet' ? STRIPE.complet_reduit : STRIPE.essentiel_reduit;
-  }
+  window.location.href = STRIPE.bilan;
 }
 
 function skipOffre(){
