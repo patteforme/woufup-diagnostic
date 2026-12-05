@@ -416,7 +416,8 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       </div>
 
       <div class="offre-later">
-        <a onclick="skipOffre()">Non merci, continuer sans bilan complet</a>
+        <button onclick="skipOffre()" style="background:none;border:2px solid var(--navy);color:var(--navy);border-radius:50px;padding:12px 28px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;width:100%;margin-top:4px">Continuer le diagnostic sans bilan →</button>
+        <p style="font-size:.72rem;color:var(--text-soft);margin-top:10px;text-align:center">Vous pourrez toujours commander votre bilan à la fin.</p>
       </div>
     </div>
   </div>
@@ -535,6 +536,27 @@ var userEmail = '';
 var race = '';
 var age = '';
 var problemTexte = '';
+
+// Restaurer les réponses si on revient de Stripe sans avoir payé
+(function restoreAnswersIfNeeded(){
+  try{
+    var plan = sessionStorage.getItem('woufup_plan') || '';
+    if(plan) return; // Paiement confirmé, pas besoin de restaurer
+    var saved = sessionStorage.getItem('woufup_answers');
+    if(saved){
+      answers = JSON.parse(saved);
+      dogName = sessionStorage.getItem('woufup_dogName') || '';
+      userEmail = sessionStorage.getItem('woufup_userEmail') || '';
+      // Réafficher la page offre avec les données sauvegardées
+      document.addEventListener('DOMContentLoaded', function(){
+        if(Object.keys(answers).length >= 6){
+          updateDogNames();
+          showOffrePage();
+        }
+      });
+    }
+  }catch(e){}
+})();
 
 function updateDogNames(){
   var n = dogName || 'votre chien';
@@ -682,6 +704,13 @@ function updateTimerDisplay(s){}
 function expireTimer(){}
 
 function goToStripe(plan){
+  // Sauvegarder les réponses pour les restaurer si l'utilisateur revient
+  try{
+    sessionStorage.setItem('woufup_answers', JSON.stringify(answers));
+    sessionStorage.setItem('woufup_currentQ', currentQ);
+    sessionStorage.setItem('woufup_dogName', dogName);
+    sessionStorage.setItem('woufup_userEmail', userEmail);
+  }catch(e){}
   window.location.href = STRIPE.bilan;
 }
 
