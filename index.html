@@ -358,7 +358,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
           <li style="font-size:.8rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px"><span class="check">✓</span>Vos objectifs et ce que vous avez déjà essayé</li>
         </ul>
       </div>
-      <a href="https://tally.so/r/XxQJaY" style="display:block;background:var(--orange);color:#fff;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:.97rem;font-weight:900;text-decoration:none;box-shadow:0 4px 20px rgba(255,108,34,.3);transition:all .2s">Remplir le questionnaire complet →</a>
+      <a id="tally-link" href="https://tally.so/r/XxQJaY" style="display:block;background:var(--orange);color:#fff;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:.97rem;font-weight:900;text-decoration:none;box-shadow:0 4px 20px rgba(255,108,34,.3);transition:all .2s">Remplir le questionnaire complet →</a>
       <p style="font-size:.72rem;color:var(--text-soft);margin-top:14px;font-weight:700">Votre bilan vous sera envoyé par email dans les 24h après réception du questionnaire.</p>
     </div>
   </div>
@@ -694,7 +694,14 @@ function skipOffre(){
 }
 
 function showPostPaiement(plan){
-  // Cacher la nav normale, montrer l'écran post-paiement
+  // Injecter l'email dans le lien Tally si disponible
+  try{
+    var email = userEmail || sessionStorage.getItem('woufup_email') || '';
+    var tallyLink = document.getElementById('tally-link');
+    if(tallyLink && email){
+      tallyLink.href = 'https://tally.so/r/XxQJaY?email=' + encodeURIComponent(email);
+    }
+  }catch(e){}
   document.getElementById('progressWrap').style.display='block';
   updateProgress(8,13);
   showScreen('q-merci-paiement');
@@ -821,21 +828,28 @@ function showLoading(){
     },delays[idx]);
   });
 
-  // Redirection
+  // Redirection — seulement si paiement confirmé
   setTimeout(function(){
-    // Mapper profils vers fichiers HTML
-    var map = {
-      'reactif-pur':'fiche-reactif-pur',
-      'reactif-anxieux':'fiche-reactif-anxieux',
-      'anxieux-separation':'fiche-anxieux-separation',
-      'anxieux-generalise':'fiche-anxieux-generalise',
-      'frustre-stimulation':'fiche-frustre-stimulation',
-      'frustre-impulsif':'fiche-frustre-impulsif',
-      'tension-silencieuse':'fiche-tension-silencieuse',
-      'senior':'fiche-senior'
-    };
-    var file = map[profile] || 'fiche-reactif-pur';
-    window.location.href = '/'+file+'.html';
+    var plan = '';
+    try{ plan = sessionStorage.getItem('woufup_plan') || ''; }catch(e){}
+    if(plan === 'complet' || plan === 'essentiel'){
+      // Paiement confirmé → fiche profil
+      var map = {
+        'reactif-pur':'fiche-reactif-pur',
+        'reactif-anxieux':'fiche-reactif-anxieux',
+        'anxieux-separation':'fiche-anxieux-separation',
+        'anxieux-generalise':'fiche-anxieux-generalise',
+        'frustre-stimulation':'fiche-frustre-stimulation',
+        'frustre-impulsif':'fiche-frustre-impulsif',
+        'tension-silencieuse':'fiche-tension-silencieuse',
+        'senior':'fiche-senior'
+      };
+      var file = map[profile] || 'fiche-reactif-pur';
+      window.location.href = '/'+file+'.html';
+    } else {
+      // Pas de paiement → retour à la page offre
+      showOffrePage();
+    }
   },4200);
 }
 
