@@ -166,7 +166,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .preview-week{margin-bottom:10px}
 .preview-week-title{font-size:.75rem;font-weight:900;color:var(--navy);margin-bottom:5px}
 .preview-exercise{background:var(--white);border-radius:8px;padding:8px 12px;font-size:.74rem;font-weight:700;color:var(--text-soft);margin-bottom:4px;border-left:3px solid var(--gold)}
-.preview-blur{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to bottom,transparent,var(--cream));display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.preview-blur{position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(to bottom,transparent 0%,var(--cream) 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
 .preview-blur span{font-size:.7rem;font-weight:900;color:var(--navy);background:var(--white);border:1.5px solid var(--border);border-radius:50px;padding:3px 12px}
 
 /* Prix + CTA */
@@ -452,11 +452,11 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 
       <!-- 2. CE QUE LE DIAGNOSTIC GRATUIT NE PEUT PAS FAIRE -->
       <div class="offre-gap">
-        <div class="offre-gap-title">🔍 Ce diagnostic vous donne un point de départ.</div>
+        <div class="offre-gap-title">🔍 Ce profil, c'est le point de départ — pas la solution.</div>
         <ul class="offre-gap-list">
-          <li>Mais il ne dit pas <strong>pourquoi exactement</strong> votre chien réagit comme ça</li>
-          <li>Il ne vous donne pas les <strong>exercices précis</strong> à faire, dans quel ordre, et comment</li>
-          <li>Et sans structure semaine par semaine, <strong>on ne sait pas par où commencer</strong></li>
+          <li>Savoir le nom du profil ne dit pas <strong>pourquoi votre chien réagit exactement comme ça, aujourd'hui</strong></li>
+          <li>Et sans exercices précis, dans le bon ordre, au bon rythme — <strong>on tourne en rond pendant des mois</strong></li>
+          <li>La plupart des propriétaires qui s'arrêtent là font des choses… mais <strong>pas les bonnes, pas dans le bon ordre</strong></li>
         </ul>
       </div>
 
@@ -524,7 +524,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <!-- 7. GARANTIE -->
       <div class="offre-garantie">
         <div class="offre-garantie-icon">🛡️</div>
-        <p><strong>Satisfait ou remboursé 30 jours.</strong> Si vous suivez le plan et que votre chien n'évolue pas, je vous rembourse — sans question.</p>
+        <p><strong>Satisfait ou remboursé 30 jours.</strong> Si vous n'êtes pas convaincu·e dans les 30 jours suivant votre achat, je vous rembourse — sans question, sans justification.</p>
       </div>
 
       <!-- 8. MORGANE -->
@@ -552,9 +552,17 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         </div>
       </div>
 
+      <!-- 10b. 2e CTA (répétition) -->
+      <div class="offre-cta-block" style="margin-top:4px">
+        <button class="btn-offre-main" onclick="goToStripe('bilan')">
+          Obtenir le plan de rééducation de <span class="dog-name-q">mon chien</span> — 37€ →
+        </button>
+        <div class="offre-cta-note">Paiement sécurisé · Remboursé si pas convaincu·e en 30 jours</div>
+      </div>
+
       <!-- 10. SKIP -->
       <div class="offre-later">
-        <button onclick="skipOffre()">Continuer le diagnostic gratuit sans le plan →</button>
+        <button onclick="skipOffre()">Non merci, continuer le diagnostic gratuit →</button>
       </div>
 
     </div>
@@ -674,6 +682,7 @@ var userEmail = '';
 var race = '';
 var age = '';
 var problemTexte = '';
+var currentQ = 0;
 
 // Restaurer les réponses si on revient de Stripe sans avoir payé
 (function restoreAnswersIfNeeded(){
@@ -801,14 +810,14 @@ var timerInterval = null; var timerExpired = false;
 
 // Profils à afficher dans la page offre
 var OFFRE_PROFILS = {
-  'reactif-pur':          { name: 'Chien Réactif Pur', desc: 'Votre chien réagit fort mais vite — c\'est une question de seuil d\'activation et de gestion de l\'émotion.' },
-  'reactif-anxieux':      { name: 'Chien Réactif-Anxieux', desc: 'Sa réactivité vient de la peur. Il attaque parce qu\'il ne sait pas fuir. C\'est la peur habillée en colère.' },
-  'anxieux-separation':   { name: 'Chien Anxieux de Séparation', desc: 'Ce n\'est pas de la vengeance — c\'est de la détresse. Il souffre réellement quand vous n\'êtes pas là.' },
-  'anxieux-generalise':   { name: 'Chien Anxieux Généralisé', desc: 'Hypervigilant en permanence. Son niveau de cortisol de base est trop élevé — tout est une menace.' },
-  'frustre-stimulation':  { name: 'Chien Frustré-Hyperactif', desc: 'Un chien conçu pour travailler qui vit sans travail. Trop d\'énergie, pas assez de dépense cognitive.' },
-  'frustre-impulsif':     { name: 'Chien Frustré-Impulsif', desc: 'Le frein ne répond plus. Il n\'a pas appris à gérer la frustration — mais ça s\'apprend.' },
-  'tension-silencieuse':  { name: 'Chien en Tension Silencieuse', desc: 'Il ne réagit pas de façon spectaculaire — mais tout son corps parle. Un profil à ne pas sous-estimer.' },
-  'senior':               { name: 'Chien Senior avec changement récent', desc: 'Un comportement qui change après 7 ans mérite d\'abord une attention médicale avant tout travail éducatif.' }
+  'reactif-pur':          { name: 'Chien Réactif Pur', desc: 'Il s\'emballe vite et fort face à ce qui l\'excite — mais ce n\'est pas de la méchanceté. Il déborde, il ne sait pas encore où est le frein.' },
+  'reactif-anxieux':      { name: 'Chien Réactif-Anxieux', desc: 'Ce qui ressemble à de l\'agressivité, c\'est de la peur. Il attaque parce qu\'il ne voit pas d\'autre issue. La réassurance, pas la correction, est la clé.' },
+  'anxieux-separation':   { name: 'Chien Anxieux de Séparation', desc: 'Ce n\'est pas de la vengeance. Quand vous partez, il panique réellement — comme une crise d\'angoisse. Il a besoin d\'apprendre que vous revenez toujours.' },
+  'anxieux-generalise':   { name: 'Chien Anxieux Généralisé', desc: 'Il est sur le qui-vive en permanence. Dehors, à la maison — tout est potentiellement menaçant. Son système nerveux est en surchauffe, pas son caractère.' },
+  'frustre-stimulation':  { name: 'Chien Frustré-Hyperactif', desc: 'C\'est un chien fait pour agir, pas pour attendre. Sans dépense mentale suffisante, il crée lui-même ses propres activités — rarement celles qu\'on préfère.' },
+  'frustre-impulsif':     { name: 'Chien Frustré-Impulsif', desc: 'Il veut, il prend, il réagit — tout de suite. La frustration n\'est pas tolérée. Mais cette impulsivité se travaille, et souvent très vite.' },
+  'tension-silencieuse':  { name: 'Chien en Tension Silencieuse', desc: 'Il ne fait pas de scène — mais son corps dit tout. Ces signaux discrets sont souvent les plus importants à lire, et les plus sous-estimés.' },
+  'senior':               { name: 'Chien Senior avec changement récent', desc: '⚕️ Un changement de comportement après 7 ans mérite une visite vétérinaire en priorité. Ce bilan vous aidera ensuite à comprendre ce qui se passe réellement.' }
 };
 
 function showOffrePage(){
@@ -831,6 +840,24 @@ function showOffrePage(){
 
   // Lancer le timer
   startTimer();
+
+  // Envoyer le profil partiel au webhook si email déjà capturé
+  if(userEmail){
+    var url='https://hook.eu1.make.com/37fpobvkcal3zijy7v7009094ekwitih';
+    try{
+      fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        event:'offre_shown',
+        email:userEmail,
+        dogName:dogName,
+        race:race,
+        age:age,
+        partialProfile:partialProfile,
+        answers:answers,
+        timestamp:new Date().toISOString()
+      })}).catch(function(){});
+    }catch(e){}
+  }
 
   showScreen('q-offre');
   updateProgress(7, 13);
@@ -1041,8 +1068,19 @@ function scrollTop(){
 function sendLead(name,email){
   var url='https://hook.eu1.make.com/37fpobvkcal3zijy7v7009094ekwitih';
   try{
+    var payload={
+      name:name,
+      email:email,
+      source:'woufup-quiz',
+      timestamp:new Date().toISOString(),
+      dogName:dogName,
+      race:race,
+      age:age,
+      probleme:problemTexte,
+      answers:answers
+    };
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name:name,email:email,source:'woufup-quiz',timestamp:new Date().toISOString()})}).catch(function(){});
+    body:JSON.stringify(payload)}).catch(function(){});
   }catch(e){}
 }
 </script>
