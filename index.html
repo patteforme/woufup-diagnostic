@@ -14,9 +14,9 @@
 html{scroll-behavior:smooth}
 body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;-webkit-font-smoothing:antialiased}
 
-nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;height:60px;display:flex;align-items:center}
+nav.main-nav{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:100;padding:0 24px;height:64px;display:flex;align-items:center}
 .nav-inner{max-width:720px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
-.nav-tagline{font-size:.68rem;font-weight:800;color:var(--text-soft);letter-spacing:.07em;text-transform:uppercase}
+.nav-tagline{font-size:.68rem;font-weight:800;color:rgba(255,255,255,.5);letter-spacing:.07em;text-transform:uppercase}
 
 .hero{background:var(--navy);padding:52px 24px 44px;text-align:center}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(244,189,69,.12);border:1px solid rgba(244,189,69,.25);border-radius:50px;padding:5px 16px;font-size:.7rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
@@ -28,6 +28,9 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .trust-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
 .trust-item{display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.05em}
 .trust-dot{width:3px;height:3px;border-radius:50%;background:var(--gold)}
+.hero-profiles-preview{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px}
+.profile-chip{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:5px 14px;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.8);letter-spacing:.01em}
+.profile-chip--more{background:rgba(244,189,69,.12);border-color:rgba(244,189,69,.3);color:var(--gold)}
 
 .quiz-wrap{max-width:580px;margin:0 auto;padding:36px 20px 80px}
 
@@ -155,19 +158,25 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 </nav>
 
 <div class="hero">
-  <div class="hero-eyebrow">Pré-bilan comportemental · 100% gratuit</div>
-  <h1>Votre chien vous envoie des signaux.<br><em>Apprenez à les lire.</em></h1>
-  <p class="hero-sub">13 questions. Un profil comportemental précis parmi 8 profils distincts.<br>Conçu par une éducatrice comportementaliste avec 5 ans de terrain.</p>
+  <div class="hero-eyebrow">🐾 Diagnostic comportemental · 100% gratuit · Résultat en 3 min</div>
+  <h1>Chaque chien a un profil.<br><em>Trouvez celui du vôtre.</em></h1>
+  <p class="hero-sub">13 questions pour identifier le profil comportemental de votre chien — et comprendre ce qui se passe vraiment derrière ses réactions.</p>
   <div class="author-badge">
     <div class="author-avatar">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C6.07 1.5 4.5 3.07 4.5 5s1.57 3.5 3.5 3.5S11.5 6.93 11.5 5 9.93 1.5 8 1.5zm0 8.5C5.33 10 2 11.34 2 13v1h12v-1c0-1.66-3.33-3-6-3z" fill="currentColor"/></svg>
     </div>
-    <span>Morgane B. · Éducatrice comportementaliste canine</span>
+    <span>Conçu par Morgane B. · Éducatrice comportementaliste · 5 ans terrain</span>
+  </div>
+  <div class="hero-profiles-preview">
+    <span class="profile-chip">Le Suractivé émotionnel</span>
+    <span class="profile-chip">Le Craintif réactif</span>
+    <span class="profile-chip">Le Frustré en laisse</span>
+    <span class="profile-chip profile-chip--more">+ 5 autres profils</span>
   </div>
   <div class="trust-row">
-    <span class="trust-item"><span class="trust-dot"></span>Résultat immédiat</span>
+    <span class="trust-item"><span class="trust-dot"></span>Sans inscription</span>
     <span class="trust-item"><span class="trust-dot"></span>8 profils distincts</span>
-    <span class="trust-item"><span class="trust-dot"></span>Approche éthique &amp; bienveillante</span>
+    <span class="trust-item"><span class="trust-dot"></span>Conseils personnalisés</span>
   </div>
 </div>
 
@@ -222,7 +231,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <div class="q-text">Quel âge a <span class="dog-name-q">votre chien</span> ?</div>
       <div class="opts">
         <button class="opt" data-q="1" data-v="chiot">Moins de 6 mois</button>
-        <button class="opt" data-q="1" data-v="j%une">6 mois à 1 an</button>
+        <button class="opt" data-q="1" data-v="jeune">6 mois à 1 an</button>
         <button class="opt" data-q="1" data-v="adulte-jeune">1 à 3 ans</button>
         <button class="opt" data-q="1" data-v="adulte">3 à 7 ans</button>
         <button class="opt" data-q="1" data-v="senior">Plus de 7 ans</button>
@@ -616,7 +625,7 @@ var timerInterval = null; var timerExpired = false;
 
 // Profils à afficher dans la page offre
 var OFFRE_PROFILS = {
-  'reactif-pur':          { name: 'Chien Réactif Pur', desc: 'Votre chien réagit fort mais vite — c\'est une question de seuil d\"activation et de gestion de l\'émotion.' },
+  'reactif-pur':          { name: 'Chien Réactif Pur', desc: 'Votre chien réagit fort mais vite — c\'est une question de seuil d\'activation et de gestion de l\'émotion.' },
   'reactif-anxieux':      { name: 'Chien Réactif-Anxieux', desc: 'Sa réactivité vient de la peur. Il attaque parce qu\'il ne sait pas fuir. C\'est la peur habillée en colère.' },
   'anxieux-separation':   { name: 'Chien Anxieux de Séparation', desc: 'Ce n\'est pas de la vengeance — c\'est de la détresse. Il souffre réellement quand vous n\'êtes pas là.' },
   'anxieux-generalise':   { name: 'Chien Anxieux Généralisé', desc: 'Hypervigilant en permanence. Son niveau de cortisol de base est trop élevé — tout est une menace.' },
