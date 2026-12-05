@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WoufUp – Diagnostic comportemental gratuit pour votre chien</title>
+<meta name="description" content="13 questions pour identifier le profil comportemental de votre chien — et comprendre ce qui se passe vraiment derrière ses réactions. Gratuit, sans inscription, résultat en 3 min.">
+<meta property="og:title" content="WoufUp – Quel est le profil de votre chien ?">
+<meta property="og:description" content="Découvrez le profil comportemental de votre chien en 13 questions. Conçu par Morgane B., éducatrice comportementaliste. Gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://woufup-preview.vercel.app/">
+<meta property="og:image" content="https://woufup-preview.vercel.app/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WoufUp – Quel est le profil de votre chien ?">
+<meta name="twitter:description" content="13 questions pour identifier le profil comportemental de votre chien. Gratuit, sans inscription.">
+<link rel="canonical" href="https://woufup-preview.vercel.app/">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -593,11 +603,17 @@ function showEmailCapture(){
 
 function continueAfterEmail(){
   var email = document.getElementById('inp-email').value.trim();
-  if(email && email.includes('@')){
-    userEmail = email;
-    try{ sessionStorage.setItem('woufup_email', email); }catch(e){}
-    sendLead(dogName, email);
+  var emailValid = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!emailValid){
+    var inp = document.getElementById('inp-email');
+    inp.style.borderColor = 'var(--orange)';
+    inp.placeholder = 'Entrez un email valide pour recevoir votre résultat';
+    inp.focus();
+    return;
   }
+  userEmail = email;
+  try{ sessionStorage.setItem('woufup_email', email); }catch(e){}
+  sendLead(dogName, email);
   showOffrePage();
 }
 
