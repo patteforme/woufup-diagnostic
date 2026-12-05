@@ -130,38 +130,80 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .btn-result:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,108,34,.45)}
 .privacy{font-size:.68rem;color:var(--text-soft);margin-top:10px;font-weight:700}
 
-/* PAGE OFFRE */
-.offre-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 2px 20px rgba(0,40,79,.06)}
-.offre-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,108,34,.1);border:1px solid rgba(255,108,34,.22);border-radius:50px;padding:5px 14px;font-size:.68rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
-.offre-profil-box{background:linear-gradient(135deg,var(--navy) 0%,#1a3a63 100%);border-radius:16px;padding:20px 20px;margin-bottom:22px;text-align:center}
-.offre-profil-label{font-size:.65rem;font-weight:900;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
-.offre-profil-name{font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;font-weight:900;color:var(--gold);margin-bottom:4px}
+/* ── PAGE OFFRE — REDESIGN CONVERSION ── */
+.offre-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px 22px;box-shadow:0 2px 20px rgba(0,40,79,.06)}
+
+/* Profil détecté */
+.offre-profil-box{background:linear-gradient(135deg,var(--navy) 0%,#1a3a63 100%);border-radius:16px;padding:18px 20px;margin-bottom:20px;text-align:center}
+.offre-profil-label{font-size:.62rem;font-weight:900;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.offre-profil-name{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;font-weight:900;color:var(--gold);margin-bottom:4px}
 .offre-profil-desc{font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.5}
-.timer-band{background:linear-gradient(90deg,#c0392b,#e74c3c);border-radius:12px;padding:12px 16px;text-align:center;margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:10px}
-.timer-band span{font-size:.8rem;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.05em}
-.timer-countdown{font-family:'Nunito',monospace;font-size:1.3rem;font-weight:900;color:#fff;background:rgba(0,0,0,.2);border-radius:8px;padding:2px 10px;letter-spacing:.05em}
-.offre-plans{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
-.plan-box{border:2px solid var(--border);border-radius:16px;padding:20px 18px;cursor:pointer;transition:all .2s;position:relative}
-.plan-box:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,40,79,.1)}
-.plan-box.featured{border-color:var(--orange);background:rgba(255,108,34,.03)}
-.plan-badge{position:absolute;top:-10px;right:16px;background:var(--orange);color:#fff;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:50px}
-.plan-name{font-size:.8rem;font-weight:900;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-.plan-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
-.plan-price{font-family:'Playfair Display',Georgia,serif;font-size:1.8rem;font-weight:900;color:var(--navy)}
-.plan-price-normal{font-size:.9rem;font-weight:700;color:var(--text-soft);text-decoration:line-through}
-.plan-features{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
-.plan-features li{font-size:.78rem;font-weight:700;color:var(--navy);display:flex;align-items:flex-start;gap:7px;line-height:1.4}
-.plan-features li::before{content:"✓";color:var(--gold);font-weight:900;flex-shrink:0;margin-top:1px}
-.btn-plan{width:100%;border:none;border-radius:50px;padding:14px;font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:900;cursor:pointer;transition:all .2s}
-.btn-plan-essentiel{background:var(--navy);color:#fff;box-shadow:0 4px 16px rgba(0,40,79,.2)}
-.btn-plan-essentiel:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,40,79,.35)}
-.btn-plan-complet{background:var(--orange);color:#fff;box-shadow:0 4px 16px rgba(255,108,34,.3)}
-.btn-plan-complet:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,108,34,.45)}
-.offre-reassurance{display:flex;flex-direction:column;gap:7px}
-.reassurance-item{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;color:var(--text-soft)}
+
+/* Ce que tu rates (gap gratuit → payant) */
+.offre-gap{background:#fffbf0;border:1.5px solid rgba(244,189,69,.35);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.offre-gap-title{font-size:.72rem;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.offre-gap-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.offre-gap-list li{font-size:.8rem;font-weight:700;color:var(--text-soft);display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.offre-gap-list li::before{content:"→";color:var(--gold);font-weight:900;flex-shrink:0}
+
+/* Promesse principale */
+.offre-promise{background:var(--navy);border-radius:16px;padding:20px 20px;margin-bottom:20px;text-align:center}
+.offre-promise-eyebrow{font-size:.62rem;font-weight:900;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.offre-promise-title{font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;font-weight:900;color:#fff;line-height:1.35;margin-bottom:4px}
+.offre-promise-title em{color:var(--gold);font-style:italic}
+.offre-promise-sub{font-size:.75rem;color:rgba(255,255,255,.6);line-height:1.5}
+
+/* Ce que vous recevez */
+.offre-deliverables{margin-bottom:20px}
+.offre-deliv-title{font-size:.7rem;font-weight:900;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.offre-deliv-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.offre-deliv-list li{display:flex;align-items:flex-start;gap:10px;font-size:.83rem;font-weight:700;color:var(--navy);line-height:1.4}
+.offre-deliv-icon{width:22px;height:22px;border-radius:8px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;margin-top:1px}
+
+/* Preview plan floutée */
+.offre-preview{background:var(--cream);border:1.5px dashed rgba(0,40,79,.18);border-radius:14px;padding:16px 18px;margin-bottom:20px;position:relative;overflow:hidden}
+.offre-preview-label{font-size:.62rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.preview-week{margin-bottom:10px}
+.preview-week-title{font-size:.75rem;font-weight:900;color:var(--navy);margin-bottom:5px}
+.preview-exercise{background:var(--white);border-radius:8px;padding:8px 12px;font-size:.74rem;font-weight:700;color:var(--text-soft);margin-bottom:4px;border-left:3px solid var(--gold)}
+.preview-blur{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to bottom,transparent,var(--cream));display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.preview-blur span{font-size:.7rem;font-weight:900;color:var(--navy);background:var(--white);border:1.5px solid var(--border);border-radius:50px;padding:3px 12px}
+
+/* Prix + CTA */
+.offre-cta-block{background:rgba(255,108,34,.04);border:2px solid rgba(255,108,34,.2);border-radius:16px;padding:20px 20px;margin-bottom:16px;text-align:center}
+.offre-price-row{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:4px}
+.offre-price{font-family:'Playfair Display',Georgia,serif;font-size:2.4rem;font-weight:900;color:var(--navy)}
+.offre-price-compare{font-size:.85rem;font-weight:700;color:var(--text-soft);text-decoration:line-through}
+.offre-price-context{font-size:.75rem;color:var(--text-soft);font-weight:700;margin-bottom:16px;line-height:1.4}
+.offre-price-context strong{color:var(--navy)}
+.btn-offre-main{background:var(--orange);color:#fff;border:none;border-radius:50px;padding:16px 24px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 4px 20px rgba(255,108,34,.35);line-height:1.3}
+.btn-offre-main:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,108,34,.5)}
+.offre-cta-note{font-size:.68rem;color:var(--text-soft);font-weight:700;margin-top:8px}
+
+/* Garantie */
+.offre-garantie{background:#f0faf4;border:1.5px solid #a8d5b5;border-radius:12px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px;margin-bottom:16px}
+.offre-garantie-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.offre-garantie p{font-size:.77rem;font-weight:700;color:#2d6a4f;line-height:1.5}
+.offre-garantie p strong{color:#1b4332}
+
+/* Morgane */
+.offre-morgane{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--border);margin-bottom:16px}
+.offre-morgane-avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:.75rem;font-weight:900;flex-shrink:0}
+.offre-morgane-text p{font-size:.77rem;color:var(--text-soft);line-height:1.55;font-weight:600}
+.offre-morgane-text strong{font-size:.8rem;color:var(--navy);display:block;margin-bottom:3px;font-weight:900}
+
+/* Réassurance */
+.offre-reassurance{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.reassurance-item{display:flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;color:var(--text-soft)}
 .reassurance-item svg{flex-shrink:0;color:var(--gold)}
-.offre-later{text-align:center;margin-top:16px}
-.offre-later a{font-size:.75rem;font-weight:700;color:var(--text-soft);text-decoration:underline;cursor:pointer}
+
+/* Skip */
+.offre-later{text-align:center;margin-top:12px}
+.offre-later button{background:none;border:none;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:700;color:var(--text-soft);cursor:pointer;text-decoration:underline;padding:4px 0}
+
+/* Anciens styles conservés pour compatibilité */
+.offre-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,108,34,.1);border:1px solid rgba(255,108,34,.22);border-radius:50px;padding:5px 14px;font-size:.68rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.timer-band,.timer-countdown,.offre-plans,.plan-box,.plan-badge,.plan-name,.plan-price-row,.plan-price,.plan-price-normal,.plan-features,.btn-plan,.btn-plan-essentiel,.btn-plan-complet{display:none}
 
 /* LOADING */
 .loading-screen{text-align:center;padding:60px 20px}
@@ -400,40 +442,101 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
   <!-- PAGE OFFRE avec timer -->
   <div id="q-offre" class="screen">
     <div class="offre-card">
-      <div class="offre-eyebrow">🎯 Votre pré-diagnostic est prêt</div>
 
+      <!-- 1. PROFIL DÉTECTÉ -->
       <div class="offre-profil-box">
         <div class="offre-profil-label">Profil détecté pour <span class="dog-name-q">votre chien</span></div>
         <div class="offre-profil-name" id="offre-profil-name">—</div>
         <div class="offre-profil-desc" id="offre-profil-desc">Analyse en cours…</div>
       </div>
 
-      <div class="timer-band">
-        <span>⏱ Offre de lancement — tarif découverte à 37€</span>
+      <!-- 2. CE QUE LE DIAGNOSTIC GRATUIT NE PEUT PAS FAIRE -->
+      <div class="offre-gap">
+        <div class="offre-gap-title">🔍 Ce diagnostic vous donne un point de départ.</div>
+        <ul class="offre-gap-list">
+          <li>Mais il ne dit pas <strong>pourquoi exactement</strong> votre chien réagit comme ça</li>
+          <li>Il ne vous donne pas les <strong>exercices précis</strong> à faire, dans quel ordre, et comment</li>
+          <li>Et sans structure semaine par semaine, <strong>on ne sait pas par où commencer</strong></li>
+        </ul>
       </div>
 
-      <div class="offre-plans">
+      <!-- 3. PROMESSE CENTRALE -->
+      <div class="offre-promise">
+        <div class="offre-promise-eyebrow">Ce que WoufUp change</div>
+        <div class="offre-promise-title">Un éducateur canin dans votre poche,<br><em>à votre rythme, depuis chez vous.</em></div>
+        <div class="offre-promise-sub" style="margin-top:8px">77 questions analysées pour créer un plan de rééducation fait pour <span class="dog-name-q" style="font-weight:900;color:rgba(255,255,255,.9)">votre chien</span> — pas un guide générique.</div>
+      </div>
 
-        <!-- COMPLET (mis en avant) -->
-        <div class="plan-box featured">
-          <div class="plan-badge">Recommandé</div>
-          <div class="plan-name">Bilan Complet</div>
-          <div class="plan-price-row">
-            <span class="plan-price" id="prix-complet">37€</span>
-          </div>
-          <ul class="plan-features">
-            <li>Analyse comportementale complète personnalisée</li>
-            <li>Causes profondes identifiées selon le profil</li>
-            <li>Plan de rééducation semaine par semaine</li>
-            <li>Exercices détaillés adaptés à votre chien</li>
-            <li>Erreurs fréquentes à éviter</li>
-            <li>Mot personnel de Morgane</li>
-          </ul>
-          <button class="btn-plan btn-plan-complet" id="btn-complet" onclick="goToStripe('bilan')">Obtenir mon bilan WoufUp →</button>
+      <!-- 4. CE QUE VOUS RECEVEZ, CONCRÈTEMENT -->
+      <div class="offre-deliverables">
+        <div class="offre-deliv-title">📦 Ce que vous recevez</div>
+        <ul class="offre-deliv-list">
+          <li>
+            <div class="offre-deliv-icon">🧠</div>
+            <div><strong>L'analyse complète du profil de <span class="dog-name-q">votre chien</span></strong> — causes racines, déclencheurs, ce qui aggrave et ce qui aide</div>
+          </li>
+          <li>
+            <div class="offre-deliv-icon">📅</div>
+            <div><strong>Un plan de rééducation semaine par semaine</strong> — vous savez exactement quoi faire chaque jour, sans vous disperser</div>
+          </li>
+          <li>
+            <div class="offre-deliv-icon">🎯</div>
+            <div><strong>Des exercices précis et adaptés</strong> — avec la durée, la fréquence, les critères de réussite et les erreurs à éviter</div>
+          </li>
+          <li>
+            <div class="offre-deliv-icon">✉️</div>
+            <div><strong>Reçu par email, à vie</strong> — vous y revenez quand vous voulez, à votre rythme</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 5. PREVIEW FLOUTÉE DU PLAN -->
+      <div class="offre-preview">
+        <div class="offre-preview-label">👁 Aperçu de votre plan (extrait)</div>
+        <div class="preview-week">
+          <div class="preview-week-title">Semaine 1 — Comprendre et décompresser</div>
+          <div class="preview-exercise">Exercice 1 · Gestion du seuil de réactivité — 2× 5 min/jour</div>
+          <div class="preview-exercise">Exercice 2 · Renforcer le retour au calme spontané</div>
         </div>
-
+        <div class="preview-week" style="filter:blur(3px);pointer-events:none;user-select:none">
+          <div class="preview-week-title">Semaine 2 — Désensibilisation progressive</div>
+          <div class="preview-exercise">Exercice 3 · Travail à distance sur déclencheur…</div>
+          <div class="preview-exercise">Exercice 4 · Ancrage émotionnel — protocole…</div>
+        </div>
+        <div class="preview-blur"><span>🔒 Débloqué après votre bilan</span></div>
       </div>
 
+      <!-- 6. PRIX + CTA -->
+      <div class="offre-cta-block">
+        <div class="offre-price-row">
+          <span class="offre-price">37€</span>
+          <span class="offre-price-compare">150€</span>
+        </div>
+        <div class="offre-price-context">
+          Soit le prix d'<strong>une seule heure avec un éducateur</strong> — pour un plan complet que vous gardez à vie.
+        </div>
+        <button class="btn-offre-main" onclick="goToStripe('bilan')">
+          Obtenir le plan de rééducation de <span class="dog-name-q">mon chien</span> →
+        </button>
+        <div class="offre-cta-note">Paiement sécurisé · Accès immédiat au questionnaire complet</div>
+      </div>
+
+      <!-- 7. GARANTIE -->
+      <div class="offre-garantie">
+        <div class="offre-garantie-icon">🛡️</div>
+        <p><strong>Satisfait ou remboursé 30 jours.</strong> Si vous suivez le plan et que votre chien n'évolue pas, je vous rembourse — sans question.</p>
+      </div>
+
+      <!-- 8. MORGANE -->
+      <div class="offre-morgane">
+        <div class="offre-morgane-avatar">M.B</div>
+        <div class="offre-morgane-text">
+          <strong>Morgane B. · Éducatrice comportementaliste</strong>
+          <p>« J'ai créé WoufUp parce que mes clients ne savaient pas quoi faire entre les séances. Ce plan, c'est ce que je leur aurais donné en consultation — structuré, précis, fait pour leur chien. »</p>
+        </div>
+      </div>
+
+      <!-- 9. RÉASSURANCE -->
       <div class="offre-reassurance">
         <div class="reassurance-item">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1L2 4v4c0 3.55 2.55 6.88 6 7.75C11.45 14.88 14 11.55 14 8V4L8 1z" fill="#F4BD45"/></svg>
@@ -441,18 +544,19 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
         </div>
         <div class="reassurance-item">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#F4BD45" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#F4BD45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Bilan reçu par email dans les 24h après votre questionnaire complet
+          Votre plan reçu par email sous 24h après le questionnaire
         </div>
         <div class="reassurance-item">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C6.07 1.5 4.5 3.07 4.5 5s1.57 3.5 3.5 3.5S11.5 6.93 11.5 5 9.93 1.5 8 1.5zm0 8.5C5.33 10 2 11.34 2 13v1h12v-1c0-1.66-3.33-3-6-3z" fill="#F4BD45"/></svg>
-          Rédigé par Morgane B., éducatrice comportementaliste canine
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#F4BD45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Suivi à votre rythme, depuis chez vous, sans rendez-vous
         </div>
       </div>
 
+      <!-- 10. SKIP -->
       <div class="offre-later">
-        <button onclick="skipOffre()" style="background:none;border:2px solid var(--navy);color:var(--navy);border-radius:50px;padding:12px 28px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;width:100%;margin-top:4px">Continuer le diagnostic sans bilan →</button>
-        <p style="font-size:.72rem;color:var(--text-soft);margin-top:10px;text-align:center">Vous pourrez toujours commander votre bilan à la fin.</p>
+        <button onclick="skipOffre()">Continuer le diagnostic gratuit sans le plan →</button>
       </div>
+
     </div>
   </div>
 
