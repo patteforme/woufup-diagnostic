@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /vente
+Disallow: /fiche-
+Sitemap: https://woufup.fr/sitemap.xml
