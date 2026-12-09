@@ -143,8 +143,8 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 .offre-gap{background:#fffbf0;border:1.5px solid rgba(244,189,69,.35);border-radius:14px;padding:16px 18px;margin-bottom:20px}
 .offre-gap-title{font-size:.72rem;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;align-items:center;gap:7px}
 .offre-gap-list{list-style:none;display:flex;flex-direction:column;gap:7px}
-.offre-gap-list li{font-size:.8rem;font-weight:700;color:var(--text-soft);display:flex;align-items:flex-start;gap:8px;line-height:1.4}
-.offre-gap-list li::before{content:"→";color:var(--gold);font-weight:900;flex-shrink:0}
+.offre-gap-list li{font-size:.8rem;font-weight:700;color:var(--text-soft);display:block;position:relative;padding-left:22px;line-height:1.45}
+.offre-gap-list li::before{content:"→";color:var(--gold);font-weight:900;position:absolute;left:0;top:0}
 
 /* Promesse principale */
 .offre-promise{background:var(--navy);border-radius:16px;padding:20px 20px;margin-bottom:20px;text-align:center}
@@ -430,6 +430,29 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       </div>
       <a id="tally-link" href="https://tally.so/r/XxQJaY" style="display:block;background:var(--orange);color:#fff;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:.97rem;font-weight:900;text-decoration:none;box-shadow:0 4px 20px rgba(255,108,34,.3);transition:all .2s">Remplir le questionnaire complet →</a>
       <p style="font-size:.72rem;color:var(--text-soft);margin-top:14px;font-weight:700">Votre bilan et votre plan arrivent par email en une seule fois, sous 24 à 48 h après réception du questionnaire, après relecture par Morgane.</p>
+    </div>
+  </div>
+
+  <!-- RESULTAT GRATUIT -->
+  <div id="q-resultat" class="screen">
+    <div class="offre-card">
+      <div class="offre-profil-box">
+        <div class="offre-profil-label">Pré-bilan de <span class="dog-name-q">votre chien</span></div>
+        <div class="offre-profil-name" id="res-name">Profil identifié</div>
+        <div class="offre-profil-desc" id="res-desc"></div>
+      </div>
+      <div id="res-alert-bite" class="alert-morsure" style="display:none"><div class="alert-morsure-title">Information importante</div><p>Votre chien a déjà mordu ou claqué. Dans ce cas, une évaluation en présentiel avec un professionnel est recommandée en parallèle de tout travail à la maison.</p></div>
+      <div id="res-alert-senior" class="alert-morsure" style="display:none"><div class="alert-morsure-title">Chien de 7 ans et plus</div><p>Un changement de comportement à cet âge mérite d'abord un examen vétérinaire (douleur, dents, vue, audition).</p></div>
+      <div class="offre-deliverables">
+        <div class="offre-deliv-title">Pour commencer dès aujourd'hui</div>
+        <ul class="offre-deliv-list" id="res-tips"></ul>
+      </div>
+      <div class="offre-gap">
+        <div class="offre-gap-title">À éviter pour l'instant</div>
+        <p id="res-avoid" style="font-size:.82rem;font-weight:700;color:var(--text-soft);line-height:1.5"></p>
+      </div>
+      <p style="font-size:.8rem;color:var(--text-soft);line-height:1.6;margin:18px 0;font-weight:600">Votre pré-bilan s'appuie sur 13 réponses. Il donne la direction, pas le détail. Le bilan complet et le plan semaine par semaine se construisent à partir du questionnaire détaillé.</p>
+      <button class="btn-offre-main" onclick="showOffrePage()">Voir le bilan complet et le plan</button>
     </div>
   </div>
 
@@ -818,6 +841,37 @@ var OFFRE_PROFILS = {
   'senior':               { name: 'Chien Senior avec changement récent', desc: 'Un changement de comportement après 7 ans mérite une visite vétérinaire en priorité. Ce bilan vous aidera ensuite à comprendre ce qui se passe réellement.' }
 };
 
+var RESULTAT_GRATUIT = {
+  'reactif-pur': { tips:['Repérez la distance à laquelle il voit un déclencheur sans réagir : c\'est votre zone de travail.','Récompensez chaque regard calme vers le déclencheur, de loin.'], avoid:'Corriger ou tirer sur la laisse pendant la réaction.' },
+  'reactif-anxieux': { tips:['Augmentez la distance dès qu\'il se raidit : l\'espace est ce qui le rassure.','Gardez une laisse souple et parlez-lui doucement. Le rassurer ne renforce pas sa peur.'], avoid:'L\'exposer de force aux déclencheurs pour qu\'il s\'habitue.' },
+  'anxieux-separation': { tips:['Entraînez des absences très courtes (quelques secondes) sans angoisse, avant de rallonger.','Gardez vos départs et vos retours calmes, sans cérémonie.'], avoid:'Le punir au retour ou le laisser longtemps dans la panique.' },
+  'anxieux-generalise': { tips:['Installez une routine prévisible et un coin de repos calme.','Laissez-le renifler pendant les promenades : c\'est apaisant.'], avoid:'Multiplier les nouveautés pour le « débloquer ».' },
+  'frustre-stimulation': { tips:['Remplacez une partie de la gamelle par de la recherche (croquettes dispersées, tapis de fouille).','Alternez les temps d\'activité et de vrai repos.'], avoid:'Ajouter seulement de l\'exercice intense : cela peut l\'exciter davantage.' },
+  'frustre-impulsif': { tips:['Récompensez les moments où il attend, même une seconde.','Entraînez une courte attente avant la gamelle ou la porte.'], avoid:'Le gronder quand il saute ou tire. Ignorez, puis récompensez le calme.' },
+  'tension-silencieuse': { tips:['Notez ses signaux discrets : léchage de truffe, bâillements, tête détournée.','Respectez la distance quand il s\'écarte.'], avoid:'Le forcer à saluer ou à se laisser caresser.' },
+  'senior': { tips:['Prenez rendez-vous chez votre vétérinaire avant tout travail éducatif.','Notez depuis quand et dans quelles situations le comportement a changé.'], avoid:'Mettre le changement sur le compte de l\'âge sans le faire examiner.' }
+};
+function showResultat(profile){
+  var p = OFFRE_PROFILS[profile] || {name:'Profil identifié', desc:''};
+  var g = RESULTAT_GRATUIT[profile] || {tips:[],avoid:''};
+  document.getElementById('res-name').textContent = p.name;
+  document.getElementById('res-desc').textContent = p.desc;
+  var ul = document.getElementById('res-tips'); ul.innerHTML='';
+  g.tips.forEach(function(t,i){
+    var li=document.createElement('li');
+    li.innerHTML='<div class="offre-deliv-icon">'+(i+1)+'</div><div></div>';
+    li.lastChild.textContent=t; ul.appendChild(li);
+  });
+  document.getElementById('res-avoid').textContent = g.avoid;
+  var c = answers[6];
+  document.getElementById('res-alert-bite').style.display = (c==='franche'||c==='legere'||c==='claquement') ? 'block' : 'none';
+  document.getElementById('res-alert-senior').style.display = (age==='senior') ? 'block' : 'none';
+  updateDogNames();
+  showScreen('q-resultat');
+  document.getElementById('progressWrap').style.display='none';
+  scrollTop();
+}
+
 function showOffrePage(){
   // Calculer le profil partiel pour l'afficher
   var r=0, a=0, f=0, t=0;
@@ -857,6 +911,12 @@ function showOffrePage(){
     }catch(e){}
   }
 
+  var later = document.querySelector('.offre-later');
+  if(later){
+    if(window.diagDone){
+      later.innerHTML = '<p style="font-size:.8rem;color:var(--text-soft);line-height:1.6;font-weight:700">Votre pré-bilan est terminé. Le bilan complet et le plan semaine par semaine se débloquent avec le questionnaire détaillé ci-dessus.</p>';
+    }
+  }
   showScreen('q-offre');
   updateProgress(7, 13);
   scrollTop();
@@ -1039,8 +1099,9 @@ function showLoading(){
       var file = map[profile] || 'fiche-reactif-pur';
       window.location.href = '/'+file+'.html';
     } else {
-      // Pas de paiement → retour à la page offre
-      showOffrePage();
+      // Pas de paiement → page offre en mode fin de diagnostic
+      window.diagDone = true;
+      showResultat(profile);
     }
   },4200);
 }
