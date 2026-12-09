@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://woufup.fr/</loc></url>
-<url><loc>https://woufup.fr/mentions-legales</loc></url>
-<url><loc>https://woufup.fr/cgv</loc></url>
-<url><loc>https://woufup.fr/confidentialite</loc></url>
+<url><loc>https://woufup.fr/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://woufup.fr/chien-qui-aboie-en-laisse</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+<url><loc>https://woufup.fr/chien-qui-tire-en-laisse</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+<url><loc>https://woufup.fr/anxiete-de-separation-chien</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+<url><loc>https://woufup.fr/chiot-qui-mord</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+<url><loc>https://woufup.fr/mentions-legales</loc><lastmod>2026-12-09</lastmod><priority>0.2</priority></url>
+<url><loc>https://woufup.fr/cgv</loc><lastmod>2026-12-09</lastmod><priority>0.2</priority></url>
+<url><loc>https://woufup.fr/confidentialite</loc><lastmod>2026-12-09</lastmod><priority>0.2</priority></url>
 </urlset>
