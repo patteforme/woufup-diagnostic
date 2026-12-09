@@ -1117,6 +1117,21 @@ function showLoading(){
       // Pas de paiement → page offre en mode fin de diagnostic
       window.diagDone = true;
       window.finalProfile = profile;
+      if(userEmail){
+        try{
+          fetch('https://hook.eu1.make.com/37fpobvkcal3zijy7v7009094ekwitih',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            event:'diagnostic_done',
+            email:userEmail,
+            name:dogName,
+            dogName:dogName,
+            race:race,
+            age:age,
+            profile:profile,
+            timestamp:new Date().toISOString()
+          })}).catch(function(){});
+        }catch(e){}
+      }
       showResultat(profile);
     }
   },4200);
