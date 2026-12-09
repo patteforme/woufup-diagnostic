@@ -287,6 +287,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 
 .peek{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;justify-content:center}
 .peek img{height:380px;width:auto;max-width:none;border-radius:10px;box-shadow:0 10px 28px rgba(0,40,79,.16);scroll-snap-align:center;background:#fff}
+.peek-lock{position:relative;flex:none;scroll-snap-align:center}.peek-lock img{display:block}.peek-lock span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--navy);color:#fff;font-weight:800;font-size:.85rem;padding:10px 16px;border-radius:30px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,40,79,.3)}
 .peek-note{text-align:center;font-size:.8rem;color:var(--text-soft);font-weight:700;margin-top:4px}
 .peek-note a{color:var(--orange);text-decoration:underline}
 @media(max-width:820px){.peek{justify-content:flex-start}.peek img{height:320px}}
@@ -781,14 +782,15 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
 
 
   <section class="home-sec" aria-labelledby="h-peek">
-    <h2 id="h-peek">À quoi ressemble un bilan</h2>
-    <p class="sec-lead">Voici un extrait de bilan, pour un chien imaginaire. Chaque bilan est écrit pour un seul chien, à partir de tes réponses.</p>
+    <h2 id="h-peek">À quoi ressemble ton bilan</h2>
+    <p class="sec-lead">Un bilan comportemental écrit pour ton chien, puis un plan semaine après semaine, avec des exercices pas à pas et des conseils. Voici un extrait, pour un chien imaginaire.</p>
     <div class="peek">
       <img src="/bilan-exemple-1.jpg" alt="Couverture d'un bilan comportemental WoufUp (exemple)" loading="lazy">
-      <img src="/bilan-exemple-2.jpg" alt="Page de lecture de situation d'un bilan WoufUp (exemple)" loading="lazy">
-      <img src="/bilan-exemple-3.jpg" alt="Page d'observations d'un bilan WoufUp (exemple)" loading="lazy">
+      <img src="/bilan-exemple-2.jpg" alt="Début du bilan comportemental d'un chien (exemple)" loading="lazy">
+      <img src="/bilan-exemple-3.jpg" alt="Semaine 1 du plan : exercice pas à pas et conseils (exemple)" loading="lazy">
+      <div class="peek-lock"><img src="/bilan-exemple-4.jpg" alt="Semaine 2 du plan, floutée (exemple)" loading="lazy"><span>🔒 La suite est dans ton bilan</span></div>
     </div>
-    <p class="peek-note">Exemple fictif, aucune donnée réelle. <a href="/exemple-bilan-woufup.pdf" target="_blank" rel="noopener">Voir l'exemple complet (PDF, 5 pages)</a></p>
+    <p class="peek-note">Exemple fictif, aucune donnée réelle. Ton bilan complet est écrit pour ton chien, avec un plan de 3 à 7 semaines selon son profil.</p>
   </section>
 
   <section class="home-sec tint" aria-labelledby="h-prof">
