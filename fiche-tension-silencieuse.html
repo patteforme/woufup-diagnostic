@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoufUp – Tension silencieuse</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#00284F;--sky:#7FC4F7;--gold:#F4BD45;--orange:#FF6C22;--cream:#F4F2ED;--white:#FFFFFF;--navy-light:#1a3a63;--text-soft:rgba(0,40,79,.55);--border:rgba(0,40,79,.1);--profile-color:#FF6C22;--profile-bg:rgba(255,108,34,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased}
+nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;height:60px;display:flex;align-items:center}
+.nav-inner{max-width:720px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-tagline{font-size:.68rem;font-weight:800;color:var(--text-soft);letter-spacing:.07em;text-transform:uppercase}
+
+.hero-result{background:var(--navy);padding:52px 24px 44px;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,108,34,.15);border:1px solid rgba(255,108,34,.3);border-radius:50px;padding:5px 16px;font-size:.7rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
+.hero-result h1{font-family:'Nunito',sans-serif;font-size:clamp(1.65rem,5vw,2.4rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:10px}
+.hero-result h1 em{color:var(--gold);font-style:italic}
+.profile-name-pill{display:inline-flex;align-items:center;gap:10px;background:var(--orange);border-radius:50px;padding:10px 24px;font-size:.9rem;font-weight:900;color:var(--white);margin-bottom:28px;letter-spacing:.01em}
+.hero-sub{font-size:.9rem;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 20px;line-height:1.6}
+.author-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:8px 18px;font-size:.75rem;font-weight:700;color:rgba(255,255,255,.75)}
+.author-avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:.6rem;font-weight:900;flex-shrink:0}
+
+.content-wrap{max-width:640px;margin:0 auto;padding:0 20px 100px}
+
+/* DOG NAME BANNER */
+.dog-banner{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin:28px 0;display:flex;align-items:center;gap:16px;box-shadow:0 2px 16px rgba(0,40,79,.06)}
+.dog-paw{width:44px;height:44px;border-radius:50%;background:var(--profile-bg);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.dog-banner-text p{font-size:.8rem;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.dog-banner-text strong{font-size:1.05rem;font-weight:900;color:var(--navy)}
+
+/* SIGNAL MORSURE */
+.alert-safety{background:#fff5f5;border:1.5px solid #ffcdd2;border-radius:14px;padding:18px 22px;margin:0 0 20px;display:none}
+.alert-safety-title{font-size:.85rem;font-weight:900;color:#c62828;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.alert-safety p{font-size:.82rem;color:#b71c1c;line-height:1.55;font-weight:700}
+
+/* SECTION */
+.section{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-bottom:16px;box-shadow:0 2px 16px rgba(0,40,79,.05)}
+.section-eyebrow{font-size:.65rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.section h2{font-family:'Nunito',sans-serif;font-size:1.15rem;font-weight:900;color:var(--navy);margin-bottom:14px;line-height:1.3}
+.section p{font-size:.88rem;color:rgba(0,40,79,.75);line-height:1.7;margin-bottom:10px}
+.section p:last-child{margin-bottom:0}
+
+/* DIAGNOSTIC CARD */
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.diag-item{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.diag-label{font-size:.62rem;font-weight:900;color:var(--text-soft);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.diag-value{font-size:.88rem;font-weight:800;color:var(--navy);line-height:1.3}
+
+/* CAUSES */
+.cause-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.cause-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--cream);border-radius:12px;border:1px solid var(--border)}
+.cause-num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--white);font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.cause-text{font-size:.85rem;font-weight:700;color:var(--navy);line-height:1.5}
+.cause-text em{font-style:normal;color:var(--orange);font-weight:900}
+
+/* PLAN D'ACTION */
+.plan-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.plan-step{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--cream);border-radius:12px;border:1.5px solid transparent;transition:border-color .2s}
+.plan-step:hover{border-color:var(--gold)}
+.step-icon{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-content strong{display:block;font-size:.88rem;font-weight:900;color:var(--navy);margin-bottom:4px;line-height:1.3}
+.step-content span{font-size:.8rem;font-weight:600;color:var(--text-soft);line-height:1.5}
+
+/* ERREURS À ÉVITER */
+.error-list{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.error-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#fff9f5;border:1px solid rgba(255,108,34,.18);border-radius:10px}
+.error-x{font-size:.85rem;font-weight:900;color:var(--orange);flex-shrink:0;line-height:1.6}
+.error-text{font-size:.82rem;font-weight:700;color:var(--navy);line-height:1.5}
+
+/* RESSENTI */
+.ressenti-box{background:linear-gradient(135deg,rgba(0,40,79,.03),rgba(127,196,247,.08));border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:4px}
+.ressenti-box p{font-size:.88rem;font-weight:700;color:var(--navy);line-height:1.65;font-style:italic}
+
+/* SIGNAL SENIOR */
+.senior-alert{background:#fffbf0;border:1.5px solid var(--gold);border-radius:14px;padding:18px 22px;margin-bottom:16px;display:none}
+.senior-alert-title{font-size:.85rem;font-weight:900;color:#8B6914;margin-bottom:6px}
+.senior-alert p{font-size:.82rem;color:#7a5c10;line-height:1.55;font-weight:700}
+
+/* CTA */
+.cta-section{background:var(--navy);border-radius:24px;padding:36px 28px;text-align:center;margin-top:12px}
+.cta-eyebrow{font-size:.68rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.cta-section h2{font-family:'Nunito',sans-serif;font-size:1.3rem;font-weight:900;color:var(--white);margin-bottom:12px;line-height:1.3}
+.cta-section p{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:24px;line-height:1.6}
+.cta-features{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;text-align:left}
+.cta-feat{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;color:rgba(255,255,255,.8)}
+.cta-check{width:20px;height:20px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--navy);font-weight:900;flex-shrink:0}
+.btn-cta{background:var(--orange);color:var(--white);border:none;border-radius:50px;padding:16px 36px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;width:100%;text-decoration:none;display:block;transition:all .2s;box-shadow:0 4px 24px rgba(255,108,34,.35)}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,108,34,.5)}
+.cta-reassure{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:12px;font-weight:700}
+
+@media(max-width:480px){
+  .content-wrap{padding:0 14px 80px}
+  .diag-grid{grid-template-columns:1fr}
+  .section,.cta-section{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none"><img src="/logo.png" alt="WoufUp" style="height:38px;width:auto"></a>
+    <span class="nav-tagline">Diagnostic comportemental · Résultats</span>
+  </div>
+</nav>
+
+<div class="hero-result">
+  <div class="hero-eyebrow">Profil identifié</div>
+  <h1>Votre chien est<br>en <em>tension silencieuse</em></h1>
+  <div class="profile-name-pill"> Tension silencieuse</div>
+  <p class="hero-sub">Un chien qui n'explose pas, qui « encaisse ». Il ne dérange personne, et c'est justement pour cela que son stress passe inaperçu.</p>
+  <div class="author-badge">
+    <div class="author-avatar">M</div>
+    <span>Analyse par Morgane de WoufUp · Éducatrice comportementaliste canine</span>
+  </div>
+</div>
+
+<div class="content-wrap">
+
+  <!-- BANNIÈRE CHIEN -->
+  <div class="dog-banner" id="dogBanner">
+    <div class="dog-paw"></div>
+    <div class="dog-banner-text">
+      <p>Diagnostic établi pour</p>
+      <strong id="dogNameDisplay">votre chien</strong>
+    </div>
+  </div>
+
+  <!-- ALERTE MORSURE -->
+  <div class="alert-safety" id="alertSafety">
+    <div class="alert-safety-title">⚠ Point important avant de commencer</div>
+    <p>Votre chien a déjà mordu. Je le précise d'emblée : un profil réactif avec passage à l'acte nécessite une évaluation en face à face. Ce diagnostic vous donne les clés de compréhension, mais le protocole concret doit être adapté par un professionnel qui voit votre chien en situation réelle.</p>
+  </div>
+
+  <!-- ALERTE SENIOR -->
+  <div class="senior-alert" id="seniorAlert">
+    <div class="senior-alert-title"> Note sur l'âge de votre chien</div>
+    <p>Un comportement réactif qui apparaît soudainement chez un chien de plus de 7 ans mérite une consultation vétérinaire en premier lieu. La douleur (arthrose, problème dentaire, hypertension) est souvent derrière une réactivité tardive. Une fois une cause médicale écartée, le travail comportemental prend tout son sens.</p>
+  </div>
+
+  <!-- DIAGNOSTIC -->
+  <div class="section">
+    <div class="section-eyebrow">Ce que j'observe</div>
+    <h2>Le portrait comportemental de <span id="dogName2">votre chien</span></h2>
+    <p>Ce chien-là ne tire pas, n'aboie pas, ne fait pas de bruit. Il subit. Face à ce qui le dépasse, il fige, s'écarte ou se fait tout petit. Beaucoup de propriétaires ne se rendent compte du problème qu'au jour où il mord « sans prévenir ». En réalité, il a prévenu des centaines de fois, avec des signaux discrets que personne n'a lus.</p><p>Un chien qui se tait n'est pas un chien qui va bien. Quand les signaux d'apaisement ne sont ni vus ni respectés, certains chiens cessent de les émettre : ils apprennent que ça ne sert à rien. C'est le moment où le risque augmente.</p>
+    <div class="diag-grid"><div class="diag-item"><div class="diag-label">Profil principal</div><div class="diag-value">Stress contenu, peu visible, qui s'accumule au fil des jours</div></div><div class="diag-item"><div class="diag-label">Signaux typiques</div><div class="diag-value">Léchage de truffe, bâillements, détournement du regard, oreilles en arrière, halètement sans chaleur</div></div><div class="diag-item"><div class="diag-label">Mode réactionnel</div><div class="diag-value">Fige, évite, se met en retrait ; la réaction explosive survient parfois après une longue accumulation</div></div><div class="diag-item"><div class="diag-label">Entre les crises</div><div class="diag-value">Souvent décrit comme « sage », « facile », mais peu détendu en profondeur</div></div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Ce qui se passe vraiment</div>
+    <h2>Les causes profondes que j'identifie</h2>
+    <div class="cause-list"><div class="cause-item"><div class="cause-num">1</div><div class="cause-text"><em>Un stress chronique mal repéré</em>, les signaux d'inconfort sont subtils et facilement pris pour de la timidité ou de la sagesse. Le stress s'accumule sans jamais être relâché.</div></div><div class="cause-item"><div class="cause-num">2</div><div class="cause-text"><em>Des signaux d'apaisement ignorés</em>, un chien qui détourne la tête, lèche sa truffe ou s'écarte demande qu'on lui laisse de l'espace. Quand on insiste malgré tout, il apprend à ne plus rien dire.</div></div><div class="cause-item"><div class="cause-num">3</div><div class="cause-text"><em>Un manque de récupération</em>, sans vrai temps de repos (12 à 18 heures de sommeil par jour pour un adulte), le seuil de tolérance baisse et la moindre sollicitation devient de trop.</div></div><div class="cause-item"><div class="cause-num">4</div><div class="cause-text"><em>Un tempérament sensible</em>, certains chiens, par génétique ou par histoire, ressentent plus fort et gèrent en interne. Ce n'est pas un défaut, c'est un fonctionnement à accompagner.</div></div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Par où commencer</div>
+    <h2>Votre premier plan d'action concret</h2>
+    <div class="plan-list"><div class="plan-step"><div class="step-icon">1</div><div class="step-content"><strong>Apprendre à lire ses signaux, pendant une semaine, sans rien changer</strong><span>notez chaque fois que vous voyez un léchage de truffe, un bâillement hors fatigue, un détournement de tête, une immobilité soudaine. Notez où et avec qui. Vous obtenez la carte de ce qui le met sous tension.</span></div></div><div class="plan-step"><div class="step-icon">2</div><div class="step-content"><strong>Réduire d'abord la charge</strong><span>pendant 2 à 3 semaines, allégez les sorties bondées, les visites, les stimulations en continu. Proposez des promenades calmes, du reniflage libre, des moments de repos sans sollicitation.</span></div></div><div class="plan-step"><div class="step-icon">3</div><div class="step-content"><strong>Respecter la distance qu'il demande</strong><span>quand il s'écarte ou détourne la tête, vous arrêtez l'interaction. Il apprend que ses signaux fonctionnent, il n'a plus besoin de passer par la morsure.</span></div></div><div class="plan-step"><div class="step-icon">4</div><div class="step-content"><strong>Construire des choix</strong><span>proposez-lui deux options (venir, ou rester là) et respectez sa réponse. Un chien qui a le choix reprend confiance et reste sous son seuil de tolérance.</span></div></div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Ce qui n'aide pas, et qu'on fait souvent</div>
+    <h2>Les erreurs à éviter</h2>
+    <div class="error-list"><div class="error-item"><div class="error-x">✗</div><div class="error-text">Dire « il est sage » et ne rien changer : un chien silencieux n'est pas forcément un chien détendu.</div></div><div class="error-item"><div class="error-x">✗</div><div class="error-text">Le forcer à saluer, à se laisser caresser ou à supporter une situation « pour qu'il s'habitue » : cela revient à ignorer ses signaux.</div></div><div class="error-item"><div class="error-x">✗</div><div class="error-text">Le gronder quand il grogne, s'il en arrive là : vous supprimez l'avertissement, pas la cause, et la prochaine réaction pourra être sans prévenir.</div></div><div class="error-item"><div class="error-x">✗</div><div class="error-text">Multiplier les activités pour le « fatiguer » : un chien tendu a besoin de récupérer, pas de plus de stimulation.</div></div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Ce que je veux vous dire</div>
+    <h2>Un mot sur ce que vous vivez</h2>
+    <div class="ressenti-box"><p>Vous avez peut-être le sentiment que tout allait bien, jusqu'à un jour où rien ne s'est passé comme prévu. Ce n'est pas de l'aveuglement : ces signaux sont discrets, et personne ne nous apprend à les voir. Le fait que vous cherchiez à comprendre aujourd'hui change déjà beaucoup pour lui.</p></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-eyebrow">Passer à l'étape suivante</div>
+    <h2>Votre bilan complet<br>+ plan personnalisé</h2>
+    <p>Le pré-bilan vous a donné les grandes lignes. Le bilan complet vous donne un plan de travail précis, adapté à l'âge, à la race et à l'historique de <span id="dogName3">votre chien</span>.</p>
+    <div class="cta-features">
+      <div class="cta-feat"><div class="cta-check">✓</div>Questionnaire complet de 77 questions sur votre chien</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Protocole de désensibilisation étape par étape</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Exercices précis : durée, fréquence, critères de réussite</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Bilan et plan semaine par semaine en PDF, en un seul envoi</div>
+      <div class="cta-feat"><div class="cta-check">✓</div>Relu et validé par Morgane avant envoi (24 à 48 h)</div>
+    </div>
+    <a href="https://buy.stripe.com/dRm14n5Xz5Ht6vH1mIdIA01" class="btn-cta">Obtenir mon plan, 37 € →</a>
+    <p class="cta-reassure">Paiement sécurisé · Remboursé sous 14 jours · Approche bienveillante, sans punition</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var name = '';
+  var contact = '';
+  var age = '';
+  try{
+    name = sessionStorage.getItem('woufup_name') || '';
+    contact = sessionStorage.getItem('woufup_contact') || '';
+    age = sessionStorage.getItem('woufup_age') || '';
+  }catch(e){}
+
+  if(name && name !== 'votre chien'){
+    var els = document.querySelectorAll('#dogNameDisplay,#dogName2,#dogName3');
+    els.forEach(function(el){ el.textContent = name; });
+    document.querySelector('.dog-banner-text strong').textContent = name;
+  }
+
+  // Alerte morsure
+  if(contact === 'franche' || contact === 'legere'){
+    document.getElementById('alertSafety').style.display = 'block';
+  }
+
+  // Alerte senior
+  if(age === 'senior'){
+    document.getElementById('seniorAlert').style.display = 'block';
+  }
+})();
+</script>
+<footer style="max-width:760px;margin:32px auto 0;padding:24px 24px 40px;text-align:center;font-size:.74rem;color:rgba(0,40,79,.62);line-height:1.7;border-top:1px solid rgba(0,40,79,.12)">
+<p>WoufUp · Conseils d'éducation et de comportement canin. Ne remplace pas un avis vétérinaire.</p>
+<p><a href="/mentions-legales" style="color:#00284F;font-weight:700;margin:0 8px">Mentions légales</a><a href="/cgv" style="color:#00284F;font-weight:700;margin:0 8px">CGV</a><a href="/confidentialite" style="color:#00284F;font-weight:700;margin:0 8px">Confidentialité</a></p>
+</footer>
+<script defer data-domain="woufup-diagnostic.vercel.app" src="https://plausible.io/js/script.js"></script>
+</body>
+</html>
