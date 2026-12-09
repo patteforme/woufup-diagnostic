@@ -1269,7 +1269,7 @@ function showLoading(){
         try{
           fetch('https://hook.eu1.make.com/37fpobvkcal3zijy7v7009094ekwitih',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({
-            event:'pré-bilan_done',
+            event:'diagnostic_done',
             email:userEmail,
             name:dogName,
             dogName:dogName,
@@ -1328,6 +1328,7 @@ function sendLead(name,email){
   <p>En répondant au pré-bilan, tu acceptes que ton email et tes réponses soient utilisées pour t'envoyer ton résultat et des conseils. Désinscription à tout moment.</p>
   <p><a href="/mentions-legales">Mentions légales</a><a href="/cgv">CGV</a><a href="/confidentialite">Confidentialité</a></p>
 </footer>
-<script defer data-domain="woufup-pré-bilan.vercel.app" src="https://plausible.io/js/script.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
