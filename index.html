@@ -887,9 +887,23 @@ function showOffrePage(){
   else if(a>=r && a>=f) partialProfile='anxieux-generalise';
   else partialProfile='frustre-stimulation';
 
-  var profData = OFFRE_PROFILS[partialProfile] || {name:'Profil comportemental identifié', desc:'Votre bilan complet révèlera les causes profondes.'};
-  document.getElementById('offre-profil-name').textContent = profData.name;
-  document.getElementById('offre-profil-desc').textContent = profData.desc;
+  var TENDANCES = {
+    'reactif-pur':'Une tendance réactive', 'reactif-anxieux':'Une tendance réactive',
+    'anxieux-generalise':'Une tendance anxieuse', 'frustre-stimulation':'Une tendance frustrée',
+    'tension-silencieuse':'Une tendance à la tension silencieuse'
+  };
+  var lab = document.querySelector('#q-offre .offre-profil-label');
+  if(window.diagDone && window.finalProfile && OFFRE_PROFILS[window.finalProfile]){
+    var fp = OFFRE_PROFILS[window.finalProfile];
+    lab.innerHTML = 'Profil de <span class="dog-name-q">votre chien</span>';
+    document.getElementById('offre-profil-name').textContent = fp.name;
+    document.getElementById('offre-profil-desc').textContent = fp.desc;
+  } else {
+    lab.innerHTML = 'Première tendance pour <span class="dog-name-q">votre chien</span>';
+    document.getElementById('offre-profil-name').textContent = TENDANCES[partialProfile] || 'Une première tendance';
+    document.getElementById('offre-profil-desc').textContent = 'Vos premières réponses dessinent une direction. Les questions suivantes permettent de trouver son profil exact parmi 8.';
+  }
+  updateDogNames();
 
   // Lancer le timer
   startTimer();
@@ -1102,6 +1116,7 @@ function showLoading(){
     } else {
       // Pas de paiement → page offre en mode fin de diagnostic
       window.diagDone = true;
+      window.finalProfile = profile;
       showResultat(profile);
     }
   },4200);
