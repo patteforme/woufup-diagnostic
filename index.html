@@ -336,7 +336,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       </div>
       <div class="trust-row">
         <span class="trust-item"><span class="trust-dot"></span>Sans engagement</span>
-        <span class="trust-item"><span class="trust-dot"></span>8 profils distincts</span>
+        <span class="trust-item"><span class="trust-dot"></span>9 profils distincts</span>
         <span class="trust-item"><span class="trust-dot"></span>Conseils personnalisés</span>
       </div>
     </div>
@@ -368,7 +368,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <button class="btn-start" onclick="startQuiz()">Démarrer le pré-bilan →</button>
       <div class="hint-row">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#F4BD45" stroke-width="1.5"/><path d="M8 7v4M8 5h.01" stroke="#F4BD45" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span>13 questions · 3 minutes · 8 profils comportementaux · Résultat immédiat</span>
+        <span>13 questions · 3 minutes · 9 profils comportementaux · Résultat immédiat</span>
       </div>
     </div>
   </div>
@@ -497,7 +497,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <p style="font-size:.74rem;color:var(--text-soft);font-weight:700;margin-top:10px;line-height:1.5">Ton pré-bilan arrive aussi par e-mail. Pas de spam : tu te désinscris en un clic.</p>
       <div class="what-you-get">
         <ul>
-          <li><span class="check">✓</span>Ton profil parmi 8 profils distincts</li>
+          <li><span class="check">✓</span>Ton profil parmi 9 profils distincts</li>
           <li><span class="check">✓</span>Les causes profondes identifiées</li>
           <li><span class="check">✓</span>Un premier plan d'action concret</li>
         </ul>
@@ -543,6 +543,14 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <div class="offre-gap">
         <div class="offre-gap-title">À éviter pour l'instant</div>
         <p id="res-avoid" style="font-size:.82rem;font-weight:700;color:var(--text-soft);line-height:1.5"></p>
+      </div>
+      <div class="offre-gap" style="display:none">
+        <div class="offre-gap-title">À quoi reconnaître que ça avance, dès cette première semaine</div>
+        <p id="res-sign" style="font-size:.82rem;font-weight:700;color:var(--text-soft);line-height:1.5"></p>
+      </div>
+      <div class="offre-deliverables" id="res-plan-box" style="margin-top:18px">
+        <div class="offre-deliv-title">Ce que ton bilan va construire pour <span class="dog-name-q">ton chien</span></div>
+        <ul class="offre-deliv-list" id="res-plan"></ul>
       </div>
       <p style="font-size:.8rem;color:var(--text-soft);line-height:1.6;margin:18px 0;font-weight:600">Ton pré-bilan s'appuie sur 13 réponses : il donne la direction, pas le détail. Le bilan complet (analyse de son profil, plan de 3 à 7 semaines, carnet de bord) se construit à partir du questionnaire détaillé et arrive par e-mail sous 24 à 48 h. Si le bilan ne te convient pas, je l'ajuste avec toi dans les 14 jours.</p>
       <button class="btn-offre-main" onclick="showOffrePage()">Voir le bilan complet et le plan</button>
@@ -783,7 +791,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <p class="loading-sub">Chaque réponse compte. Ton pré-bilan se construit sur mesure.</p>
       <div class="loading-steps" id="loadingSteps">
         <div class="load-step" id="ls0"><div class="load-step-icon">1</div><span>Analyse des déclencheurs et du contexte</span></div>
-        <div class="load-step" id="ls1"><div class="load-step-icon">2</div><span>Identification du profil dominant parmi 8</span></div>
+        <div class="load-step" id="ls1"><div class="load-step-icon">2</div><span>Identification du profil dominant parmi 9</span></div>
         <div class="load-step" id="ls2"><div class="load-step-icon">3</div><span>Construction du premier plan d'action</span></div>
       </div>
     </div>
@@ -816,7 +824,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
   </section>
 
   <section class="home-sec tint" aria-labelledby="h-prof">
-    <h2 id="h-prof">8 profils, un seul est le sien</h2>
+    <h2 id="h-prof">9 profils, un seul est le sien</h2>
     <p class="sec-lead">Deux chiens qui aboient en laisse n'ont pas forcément le même problème. Le pré-bilan cherche ce qui se cache derrière.</p>
     <div class="prof-grid">
       <div class="prof"><b>Réactif pur</b></div>
@@ -827,6 +835,7 @@ nav.main-nav{background:var(--cream);border-bottom:1px solid var(--border);posit
       <div class="prof"><b>Frustré-impulsif</b></div>
       <div class="prof"><b>Tension silencieuse</b></div>
       <div class="prof"><b>Senior, changement récent</b></div>
+      <div class="prof"><b>Chiot en construction</b></div>
     </div>
   </section>
 
@@ -1003,6 +1012,7 @@ var OFFRE_PROFILS = {
   'frustre-stimulation':  { name: 'Chien Frustré-Suractivé', desc: 'C\'est un chien fait pour agir, pas pour attendre. Sans dépense mentale suffisante, il crée lui-même ses propres activités, rarement celles qu\'on préfère.' },
   'frustre-impulsif':     { name: 'Chien Frustré-Impulsif', desc: 'Il veut, il prend, il réagit, tout de suite. La frustration n\'est pas tolérée. Mais cette impulsivité se travaille, et souvent très vite.' },
   'tension-silencieuse':  { name: 'Chien en Tension Silencieuse', desc: 'Il ne fait pas de scène, mais son corps dit tout. Ces signaux discrets sont souvent les plus importants à lire, et les plus sous-estimés.' },
+  'chiot':                { name: 'Chiot en construction', desc: 'À cet âge, mordiller, sauter, aboyer ou réveiller la maison est normal : il explore et apprend. Ce qui compte, c\'est ce que tu lui apprends maintenant, avant que ça s\'installe.' },
   'senior':               { name: 'Chien Senior avec changement récent', desc: 'Un changement de comportement après 7 ans mérite une visite vétérinaire en priorité. Ce bilan t\'aidera ensuite à comprendre ce qui se passe réellement.' }
 };
 
@@ -1014,23 +1024,59 @@ var RESULTAT_GRATUIT = {
   'frustre-stimulation': { tips:['Remplace une partie de la gamelle par de la recherche (croquettes dispersées, tapis de fouille).','Alterne les temps d\'activité et de vrai repos.'], avoid:'Ajouter seulement de l\'exercice intense : cela peut l\'exciter davantage.' },
   'frustre-impulsif': { tips:['Récompense les moments où il attend, même une seconde.','Entraîne une courte attente avant la gamelle ou la porte.'], avoid:'Le gronder quand il saute ou tire. Ignore, puis récompense le calme.' },
   'tension-silencieuse': { tips:['Note ses signaux discrets : léchage de truffe, bâillements, tête détournée.','Respecte la distance quand il s\'écarte.'], avoid:'Le forcer à saluer ou à se laisser caresser.' },
+  'chiot': { tips:['Remplace, ne punis pas : quand il mordille tes mains, propose-lui un jouet à mâcher et félicite-le dès qu\'il le prend.','Fais des sessions très courtes (2 à 5 minutes) et laisse-le dormir : un chiot a besoin de 18 à 20 heures de sommeil par jour, et la fatigue le rend plus mordeur.'], avoid:'Le gronder, le plaquer au sol ou lui tenir la gueule : à cet âge, ça apprend surtout à avoir peur de tes mains.' },
   'senior': { tips:['Prends rendez-vous chez ton vétérinaire avant tout travail éducatif.','Note depuis quand et dans quelles situations le comportement a changé.'], avoid:'Mettre le changement sur le compte de l\'âge sans le faire examiner.' }
 };
+var RESULTAT_PLUS = {
+  'reactif-pur': { tip:'Choisis un trajet où tu peux croiser tes déclencheurs de loin, avec une sortie facile (traverser, faire demi-tour) : tu fixes la distance avant qu\'il ne s\'emballe.', sign:'Il regarde le déclencheur puis se tourne vers toi, ou met plus de temps à s\'emballer.' },
+  'reactif-anxieux': { tip:'Évite pendant une semaine les lieux bondés ou étroits : moins d\'occasions de déborder, plus de chances de récupérer.', sign:'Il se remet plus vite de ses frayeurs et accepte de manger dehors, à distance.' },
+  'anxieux-separation': { tip:'Ne rallonge pas les absences au-delà de ce qu\'il supporte : si tu l\'entends paniquer, reviens à une durée plus courte.', sign:'Il reste calme les premières secondes et guette moins la porte pendant tes préparatifs.' },
+  'anxieux-generalise': { tip:'Note pendant 3 jours ce qui le met en alerte (lieux, bruits, moments de la journée) : tu verras des schémas que tu ne vois pas sur le moment.', sign:'Il se couche plus vite, soupire et se détend davantage à la maison.' },
+  'frustre-stimulation': { tip:'Garde deux vrais temps de repos par jour, dans un endroit calme, après une activité de recherche plutôt qu\'un jeu excitant.', sign:'Il s\'allonge de lui-même plus tôt et cherche moins à t\'occuper.' },
+  'frustre-impulsif': { tip:'Fais-le attendre une seconde de plus chaque jour avant de lui donner ce qu\'il demande (porte, gamelle, balle).', sign:'Il attend une seconde sans sauter ni aboyer, même fébrile.' },
+  'tension-silencieuse': { tip:'Pendant une semaine, ne le touche pas et ne l\'oblige à rien quand il se raidit : respecter ce signal préserve sa confiance.', sign:'Tu repères ses signaux plus tôt et tu as moins de surprises.' },
+  'senior': { tip:'Note la marche, les difficultés à se lever, l\'appétit, le sommeil et les comportements nouveaux : tu les apporteras au vétérinaire.', sign:'Tu as un petit carnet précis des changements pour la consultation.' },
+  'chiot': { tip:'Pour les rencontres, privilégie des adultes équilibrés et calmes, un par un, plutôt que les parcs bondés. Pour les sorties, suis l\'avis de ton vétérinaire selon ses vaccins.', sign:'Les mordillements durent moins longtemps, il lâche plus vite le jouet et s\'endort plus facilement.' }
+};
+function buildPlanBullets(profile){
+  var ctx = answers[4], essaye = answers[11], out = [];
+  if(profile==='senior') out.push('Un plan qui tient compte de son âge et de ce que dira ton vétérinaire, pour reprendre le travail au bon moment.');
+  else if(profile==='chiot') out.push('Un plan adapté à son âge : mâchouillement, repos, socialisation et premiers apprentissages, dans le bon ordre.');
+  else if(ctx==='laisse') out.push('Une progression par paliers de distance autour de ses déclencheurs, adaptée à ce que tu m\'as décrit.');
+  else if(ctx==='seul') out.push('Un protocole d\'absences progressives, calé sur le temps qu\'il passe seul chaque jour.');
+  else if(ctx==='maison') out.push('Des règles de calme et de repos adaptées à ton quotidien à la maison.');
+  else out.push('L\'ordre des priorités entre ses différentes difficultés, pour ne pas tout travailler en même temps.');
+  if(essaye==='outil' || essaye==='correction') out.push('La façon de remplacer ce que tu as utilisé jusque-là, sans perdre en efficacité ni en confiance.');
+  else if(essaye==='rien') out.push('Par où commencer et dans quel ordre, semaine après semaine.');
+  else out.push('Ce qui a probablement bloqué malgré tes efforts, et comment le débloquer.');
+  out.push('Un plan de 3 à 7 semaines avec les critères pour passer à l\'étape suivante, et un carnet de bord pour suivre ses progrès.');
+  return out;
+}
 function showResultat(profile){
   var p = OFFRE_PROFILS[profile] || {name:'Profil identifié', desc:''};
   var g = RESULTAT_GRATUIT[profile] || {tips:[],avoid:''};
   document.getElementById('res-name').textContent = p.name;
   document.getElementById('res-desc').textContent = p.desc;
   var ul = document.getElementById('res-tips'); ul.innerHTML='';
-  g.tips.forEach(function(t,i){
+  var extra = RESULTAT_PLUS[profile] || {tip:'',sign:''};
+  var allTips = g.tips.slice(); if(extra.tip && allTips.length<3) allTips.push(extra.tip);
+  allTips.forEach(function(t,i){
     var li=document.createElement('li');
     li.innerHTML='<div class="offre-deliv-icon">'+(i+1)+'</div><div></div>';
     li.lastChild.textContent=t; ul.appendChild(li);
   });
   var avoidTxt = g.avoid;
-  if(answers[11]==='outil') avoidTxt += ' Arrête aussi tout outil qui fait mal ou fait peur (collier étrangleur, à pointes, électrique, spray) : il aggrave la réactivité et abîme votre relation.';
+  if(answers[11]==='outil') avoidTxt += ' Arrête aussi tout outil qui fait mal ou fait peur (collier étrangleur, à pointes, électrique, spray) : il aggrave la réactivité et abîme la confiance qu\'il a en toi.';
   else if(answers[11]==='correction') avoidTxt += ' Évite aussi les corrections (à-coups de laisse, voix forte, isolement) : elles font taire le signal sans traiter la cause.';
   document.getElementById('res-avoid').textContent = avoidTxt;
+  var signEl = document.getElementById('res-sign');
+  if(signEl){ signEl.textContent = extra.sign || ''; signEl.parentNode.style.display = extra.sign ? 'block' : 'none'; }
+  var planUl = document.getElementById('res-plan'); planUl.innerHTML='';
+  buildPlanBullets(profile).forEach(function(t,i){
+    var li=document.createElement('li');
+    li.innerHTML='<div class="offre-deliv-icon">'+(i+1)+'</div><div></div>';
+    li.lastChild.textContent=t; planUl.appendChild(li);
+  });
   var mir = document.getElementById('res-mirror');
   var INTERP = {
     'reactif-pur':'Ce genre de réaction est un débordement : il manque de distance et de moyens de se contrôler, pas de bonne volonté.',
@@ -1040,7 +1086,8 @@ function showResultat(profile){
     'frustre-stimulation':'Il manque probablement de vraie récupération et de dépense mentale adaptée, pas seulement d\'exercice.',
     'frustre-impulsif':'Il a du mal à attendre et à se freiner : cela s\'apprend, par petites étapes.',
     'tension-silencieuse':'Un chien qui se fige ou se raidit prévient avant d\'aller plus loin : ces signaux discrets sont précieux et ne se punissent jamais.',
-    'senior':'À cet âge, le comportement change souvent d\'abord à cause du corps : on vérifie la santé avant tout.'
+    'senior':'À cet âge, le comportement change souvent d\'abord à cause du corps : on vérifie la santé avant tout.',
+    'chiot':'À cet âge, mordiller et s\'exciter est normal : il apprend, et ce que tu lui montres maintenant compte plus que le comportement lui-même.'
   };
   var pClean = (problemTexte||'').replace(/[\s.!?…»«"]+$/,'').replace(/^[\s«"]+/,'');
   if(pClean){ mir.textContent = 'Tu m\'as décrit : « ' + pClean + ' ». ' + (INTERP[(profile==='anxieux-separation' && answers[4]!=='seul') ? 'anxieux-generalise' : profile]||''); mir.style.display='block'; } else { mir.style.display='none'; }
@@ -1093,7 +1140,7 @@ function showOffrePage(silent){
   } else {
     lab.innerHTML = 'Première tendance pour <span class="dog-name-q">ton chien</span>';
     document.getElementById('offre-profil-name').textContent = TENDANCES[partialProfile] || 'Une première tendance';
-    document.getElementById('offre-profil-desc').textContent = 'Tes premières réponses dessinent une direction. Les questions suivantes permettent de trouver son profil exact parmi 8.';
+    document.getElementById('offre-profil-desc').textContent = 'Tes premières réponses dessinent une direction. Les questions suivantes permettent de trouver son profil exact parmi 9.';
   }
   updateDogNames();
 
@@ -1233,6 +1280,8 @@ function showLoading(){
     profile = 'senior'; // Redirection vétérinaire prioritaire
   } else if(t >= 4){
     profile = 'tension-silencieuse'; // Profil inhibé/tension, priorité sécurité
+  } else if(age === 'chiot' && !(answers[4]==='seul' && a >= 3)){
+    profile = 'chiot'; // Moins de 6 mois : plan adapté à l'âge (sauf détresse nette quand il est seul)
   } else {
     // Profil dominant parmi r/a/f
     var maxScore = Math.max(r, a, f);
