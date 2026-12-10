@@ -969,7 +969,7 @@ function continueAfterEmail(){
   userEmail = email;
   try{ sessionStorage.setItem('woufup_email', email); }catch(e){}
   sendLead(dogName, email);
-  showOffrePage();
+  showOffrePage(true);
 }
 
 // Liens Stripe
@@ -1032,7 +1032,18 @@ function showResultat(profile){
   else if(answers[11]==='correction') avoidTxt += ' Évite aussi les corrections (à-coups de laisse, voix forte, isolement) : elles font taire le signal sans traiter la cause.';
   document.getElementById('res-avoid').textContent = avoidTxt;
   var mir = document.getElementById('res-mirror');
-  if(problemTexte){ mir.textContent = 'Ce que tu m\'as décrit : « ' + problemTexte + ' ». Voici ce que ça m\'indique, et par où commencer.'; mir.style.display='block'; } else { mir.style.display='none'; }
+  var INTERP = {
+    'reactif-pur':'Ce genre de réaction est un débordement : il manque de distance et de moyens de se contrôler, pas de bonne volonté.',
+    'reactif-anxieux':'Derrière l\'aboiement ou la charge, il y a très souvent de la peur : il cherche à faire partir ce qui l\'inquiète.',
+    'anxieux-separation':'Un chien qui panique seul ne se venge pas : il vit une vraie détresse, et c\'est elle qu\'on travaille.',
+    'anxieux-generalise':'Un chien qui se sent en insécurité un peu partout a surtout besoin de prévisibilité et de calme.',
+    'frustre-stimulation':'Il manque probablement de vraie récupération et de dépense mentale adaptée, pas seulement d\'exercice.',
+    'frustre-impulsif':'Il a du mal à attendre et à se freiner : cela s\'apprend, par petites étapes.',
+    'tension-silencieuse':'Un chien qui se fige ou se raidit prévient avant d\'aller plus loin : ces signaux discrets sont précieux et ne se punissent jamais.',
+    'senior':'À cet âge, le comportement change souvent d\'abord à cause du corps : on vérifie la santé avant tout.'
+  };
+  var pClean = (problemTexte||'').replace(/[\s.!?…»«"]+$/,'').replace(/^[\s«"]+/,'');
+  if(pClean){ mir.textContent = 'Tu m\'as décrit : « ' + pClean + ' ». ' + (INTERP[(profile==='anxieux-separation' && answers[4]!=='seul') ? 'anxieux-generalise' : profile]||''); mir.style.display='block'; } else { mir.style.display='none'; }
   var c = answers[6];
   document.getElementById('res-alert-bite').style.display = (c==='franche'||c==='legere'||c==='claquement') ? 'block' : 'none';
   var recentChange = (answers[7]==='recent');
@@ -1054,7 +1065,7 @@ function showResultat(profile){
   scrollTop();
 }
 
-function showOffrePage(){
+function showOffrePage(silent){
   // Calculer le profil partiel pour l'afficher
   var r=0, a=0, f=0, t=0;
   var ctx = answers[4]; var reaction = answers[5]; var contact = answers[6];
@@ -1113,6 +1124,7 @@ function showOffrePage(){
       later.innerHTML = '<p style="font-size:.8rem;color:var(--text-soft);line-height:1.6;font-weight:700">Ton pré-bilan est terminé. Le bilan complet et le plan semaine par semaine se débloquent avec le questionnaire détaillé ci-dessus.</p>';
     }
   }
+  if(silent){ skipOffre(); return; }
   showScreen('q-offre');
   updateProgress(7, 13);
   scrollTop();
@@ -1309,6 +1321,13 @@ function showLoading(){
             race:race,
             age:age,
             profile:profile,
+            probleme:problemTexte,
+            sante:answers[2]||'',
+            contact:answers[6]||'',
+            anciennete:answers[7]||'',
+            seul:answers[8]||'',
+            essaye:answers[11]||'',
+            ressenti:answers[12]||'',
             timestamp:new Date().toISOString()
           })}).catch(function(){});
         }catch(e){}
